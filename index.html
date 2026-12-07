@@ -5,248 +5,331 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0909">
 <title>ROH;SOTT · Harum Sundal Malam</title>
-<meta name="description" content="Harum Sundal Malam by ROH;SOTT. Nusantara Gothic from Kuala Lumpur. Catalog and preorder.">
+<meta name="description" content="Harum Sundal Malam by ROH;SOTT. Gotik Nusantara from Kuala Lumpur. Juwita, Embun and Gelita sets, now open for preorder.">
+<meta property="og:title" content="ROH;SOTT · Harum Sundal Malam">
+<meta property="og:image" content="images/set-juwita.jpg">
+<link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet luxury; a fashion house at midnight, Malay tradition under black lace
-   IDEA: the printed lookbook handed out after the show: big photographs, small captions, one blackletter mark
-   PICTURE: full-bleed campaign photograph; a pucuk rebung (bamboo shoot) border from songket weaving as the only ornament
-   COLOUR and TYPE: ink black, bone, one oxblood accent; UnifrakturCook wordmark, Bodoni Moda display, Jost text
-   LAYOUT: thin header, full-screen hero, editorial story, lookbook strip, catalog grid, preorder, footer; sticky preorder bar on phones */
-:root{--bg:#0b0909;--bg2:#131010;--ink:#ece4d8;--mute:#9d938a;--line:#2a2423;--ox:#7d1424;--ox2:#a01b30;--sb:env(safe-area-inset-bottom,0px)}
+   IDEA: the printed lookbook handed out after the show: big runway photographs, small captions, the brand's own mark
+   PICTURE: the runway itself, moving: reel or slow crossfade of Juwita, Embun and Gelita; pucuk rebung border from songket as the only ornament
+   COLOUR and TYPE: ink black, bone, one oxblood accent; ROH;SOTT logo, Cormorant display (matches their price cards), Jost text
+   LAYOUT: logo intro, header, full-screen hero, story, three sets, kebaya colours, catalog, size guide, how to order, footer; sticky preorder bar on phones */
+:root{--bg:#0b0909;--bg2:#121010;--ink:#ece4d8;--soft:#cfc6bb;--mute:#968c84;--line:#2a2423;--ox:#7d1424;--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.pad{padding-inline:max(5vw,20px,env(safe-area-inset-left))}
+img,video{display:block;max-width:100%}
+.pad{padding-inline:max(5vw,20px)}
 .wrap{max-width:1320px;margin:0 auto}
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.mark{font:700 26px/1 "UnifrakturCook",serif;letter-spacing:.01em}
-.disp{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+.disp{font-family:"Cormorant Garamond",Didot,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
 .it{font-style:italic}
 .small{font-size:14px;color:var(--mute)}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+/* intro */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#060505;cursor:pointer;transition:opacity 1s ease .1s,visibility 0s linear 1.1s}
+.intro.done{opacity:0;visibility:hidden}
+.intro img{width:min(46vw,300px);opacity:0;filter:blur(14px);transform:scale(1.06);animation:summon 1.9s cubic-bezier(.2,.7,.2,1) .2s forwards}
+.intro p{position:absolute;bottom:calc(36px + var(--sb));margin:0;font:italic 400 18px "Cormorant Garamond",serif;color:var(--mute);opacity:0;animation:fadein 1.2s ease 1s forwards}
+@keyframes summon{60%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
 /* header */
-header.top{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.top.solid{background:rgba(11,9,9,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+header.top{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;margin-top:env(safe-area-inset-top);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(11,9,9,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+.top .logo img{height:34px;width:auto}
 .nav{display:flex;gap:28px;font-size:15px}
-.nav a{opacity:.8}.nav a:hover{opacity:1}
+.nav a{opacity:.78;transition:opacity .2s}.nav a:hover{opacity:1}
 .right{justify-self:end}
 .link{border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:400 15px Jost,sans-serif;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:400 15px Jost,sans-serif;cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
 .btn:hover{background:transparent;color:var(--ink)}
 .btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
 /* hero */
-.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:#140d0e}
-.hero .ph{position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.55) 0,rgba(11,9,9,0) 22%,rgba(11,9,9,0) 50%,rgba(11,9,9,.85) 100%)}
+.hero{position:relative;height:100svh;min-height:580px;max-height:1100px;overflow:hidden;background:#0d0909}
+.slides{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.slides img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.92;animation:rise 1.6s ease 2s backwards}
+.slides img:nth-child(2){animation-delay:2.25s}.slides img:nth-child(3){animation-delay:2.5s}
+@keyframes rise{from{opacity:0;transform:scale(1.08);filter:blur(6px)}to{opacity:.92;transform:scale(1);filter:blur(0)}}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero.vid video{opacity:1}.hero.vid .slides{opacity:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.6) 0,rgba(11,9,9,0) 20%,rgba(11,9,9,0) 45%,rgba(11,9,9,.9) 100%);pointer-events:none}
 .hero .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(32px,6vw,72px)}
 .hero .cap .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.hero h1{font-size:clamp(46px,9vw,128px)}
-.hero p{margin:10px 0 0;color:#d8cfc4;max-width:34ch}
-/* photo frames */
-.ph{position:relative;overflow:hidden;background:#171213}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph .ghost{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#5f5552;font:italic 400 clamp(18px,2.2vw,24px)/1.2 "Bodoni Moda",serif;background:radial-gradient(80% 60% at 50% 40%,#1f1819,#141011)}
-.ph .ghost::before{content:"";position:absolute;inset:14px;border:1px solid #2a2223}
+.hero h1{font-size:clamp(50px,9.5vw,136px);line-height:.92}
+.hero p{margin:14px 0 0;color:#ddd3c8;max-width:36ch}
+.sound{position:absolute;z-index:3;right:max(5vw,20px);top:84px;display:none;min-height:44px;padding:0 16px;background:rgba(11,9,9,.55);border:1px solid rgba(236,228,216,.4);color:var(--ink);font:400 14px Jost,sans-serif;cursor:pointer}
+.hero.vid .sound{display:block}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mist{position:relative;overflow:hidden}
+.mist img{filter:blur(10px) brightness(.6);transform:scale(1.06);transition:filter 1.6s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.mist.in img{filter:none;transform:none}
 /* songket border */
-.rebung{height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 18L12 2l12 16' fill='none' stroke='%237d1424' stroke-width='1'/%3E%3Cpath d='M6 18l6-8 6 8' fill='none' stroke='%237d1424' stroke-width='1'/%3E%3C/svg%3E") repeat-x center;opacity:.9}
+.rebung{height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 18L12 2l12 16' fill='none' stroke='%237d1424' stroke-width='1'/%3E%3Cpath d='M6 18l6-8 6 8' fill='none' stroke='%237d1424' stroke-width='1'/%3E%3C/svg%3E") repeat-x center}
 /* story */
-.story{padding-block:clamp(72px,11vw,150px)}
-.story .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px);align-items:start}
-.story h2{font-size:clamp(34px,4.4vw,60px)}
-.story p{font-size:17px;margin:0 0 18px;max-width:58ch;color:#cfc6bb}
-.story .lead{font:italic 400 clamp(21px,2vw,25px)/1.45 "Bodoni Moda",serif;color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:34px}
-.facts div{padding:18px 16px 0 0}
-.facts b{display:block;font:400 22px/1.2 "Bodoni Moda",serif;color:var(--ink);margin-bottom:4px}
-/* lookbook */
-.look{padding-bottom:clamp(72px,10vw,140px)}
-.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
-.lhead h2{font-size:clamp(30px,3.4vw,44px)}
-.strip{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:12px}
-.strip .ph{aspect-ratio:3/4}
-.strip .ph:nth-child(even){margin-top:48px}
-.strip figure{margin:0}
-.strip figcaption{font-size:14px;color:var(--mute);padding-top:10px}
+.story{padding-block:clamp(80px,12vw,160px)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px)}
+.story h2{font-size:clamp(38px,5vw,68px)}
+.story p{font-size:17px;margin:0 0 18px;max-width:58ch;color:var(--soft)}
+.story .lead{font:italic 400 clamp(23px,2.2vw,28px)/1.4 "Cormorant Garamond",serif;color:var(--ink)}
+/* sets */
+.sets{padding-bottom:clamp(40px,6vw,80px)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:22px}
+.shead h2{font-size:clamp(34px,4.2vw,56px)}
+.set{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:center;margin-bottom:clamp(64px,9vw,130px)}
+.set:nth-child(even) .mist{order:2}
+.set .mist{aspect-ratio:3/4;background:#151112}
+.set .mist img{width:100%;height:100%;object-fit:cover}
+.set .no{font:italic 400 20px "Cormorant Garamond",serif;color:var(--mute)}
+.set h3{font-size:clamp(56px,7vw,104px);margin:6px 0 10px}
+.set .col{display:flex;gap:8px;align-items:center;color:var(--soft)}
+.set p{color:var(--soft);max-width:44ch}
+.parts{border-top:1px solid var(--line);margin:24px 0 24px;max-width:420px}
+.parts div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.parts div:first-child{font:400 22px "Cormorant Garamond",serif;color:var(--ink)}
+.parts b{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flag{display:inline-block;background:var(--ox);color:#f4e9e4;font:400 13px Jost,sans-serif;padding:3px 10px;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid #6b605c;flex:none}
+/* kebaya colours */
+.kb{background:#0f0c0c;border-block:1px solid var(--line);padding-block:clamp(64px,9vw,120px)}
+.kb .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:center}
+.kb h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:16px}
+.kb p{color:var(--soft);margin:0 0 14px}
+.kb .mist{aspect-ratio:1120/790}
+.kb .mist img{width:100%;height:100%;object-fit:cover}
 /* catalog */
-.cat{background:var(--bg2);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,120px)}
-.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:36px}
-.chead h2{font-size:clamp(34px,4.4vw,60px)}
-.filters{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px}
+.cat{padding-block:clamp(64px,9vw,120px)}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:36px}
+.chead h2{font-size:clamp(34px,4.2vw,56px)}
+.filters{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:15px}
 .filters button{background:none;border:0;color:var(--mute);font:inherit;padding:10px 0;min-height:44px;cursor:pointer;border-bottom:1px solid transparent}
 .filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 20px}
-.item{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column}
-.item .ph{aspect-ratio:3/4}
-.item .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.item:hover .ph img{transform:scale(1.035)}
-.item .flag{position:absolute;top:12px;left:12px;z-index:2;font-size:13px;background:var(--ox);color:#f4e9e4;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 20px}
+.item{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;animation:fadeup .7s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.item .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#151112}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.item:hover .ph img{transform:scale(1.04);filter:brightness(1.1)}
+.item .ph .flag{position:absolute;top:12px;left:0;z-index:2}
 .item .row{display:flex;justify-content:space-between;gap:12px;padding-top:14px}
-.item .nm{font:400 19px/1.25 "Bodoni Moda",serif}
+.item .nm{font:400 22px/1.2 "Cormorant Garamond",serif}
 .item .pr{white-space:nowrap;font-variant-numeric:tabular-nums}
 .dots{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:14px;color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;border:1px solid #6b605c}
-.none{color:var(--mute);grid-column:1/-1}
-/* preorder */
-.pre{padding-block:clamp(72px,11vw,150px);text-align:center}
-.pre h2{font-size:clamp(40px,6vw,84px);margin-bottom:18px}
-.pre p{max-width:46ch;margin:0 auto 30px;color:#cfc6bb}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:56px auto 0;text-align:left;border-top:1px solid var(--line)}
-.steps div{padding-top:18px}
-.steps b{display:block;font:400 20px/1.2 "Bodoni Moda",serif;margin-bottom:6px}
-.steps span{font-size:15px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding-block:40px calc(40px + var(--sb))}
+/* size */
+.size{background:var(--bg2);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,120px)}
+.size .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,90px)}
+.size h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font:400 20px "Cormorant Garamond",serif;color:var(--ink);border-bottom-color:#4a3f3d}
+td{color:var(--soft)}
+/* order */
+.order{padding-block:clamp(80px,12vw,160px)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px)}
+.order h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:26px}
+.order ol{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+.order li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.order li::before{content:counter(s);font:italic 400 24px/1 "Cormorant Garamond",serif;color:#b0303f;padding-top:2px}
+footer{border-top:1px solid var(--line);padding-block:44px calc(44px + var(--sb))}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:40px;width:auto}
 footer nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
 /* product sheet */
 dialog{border:0;padding:0;background:var(--bg2);color:var(--ink);width:min(980px,94vw);max-height:92vh;max-height:92dvh;overflow:auto}
-dialog::backdrop{background:rgba(5,3,3,.78)}
+dialog[open]{animation:sheet .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes sheet{from{opacity:0;transform:translateY(24px)}}
+dialog::backdrop{background:rgba(5,3,3,.8)}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.sheet .ph{aspect-ratio:3/4}
+.sheet .ph{aspect-ratio:3/4;position:relative;background:#151112}
+.sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet .body{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px}
-.sheet h3{font-size:clamp(30px,3.4vw,42px)}
-.sheet .pr{font:400 26px "Bodoni Moda",serif}
+.sheet h3{font-size:clamp(34px,3.6vw,46px)}
+.sheet .pr{font:400 28px "Cormorant Garamond",serif}
 .close{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border:0;background:rgba(11,9,9,.7);color:var(--ink);font:300 26px/1 Jost,sans-serif;cursor:pointer}
-/* phone bar */
 .bar{display:none}
+@keyframes cycle{0%,30%{opacity:0;transform:scale(1.06)}36%,63%{opacity:.92}69%,100%{opacity:0;transform:scale(1)}}
+@keyframes cycle3{0%,63%{opacity:0;transform:scale(1.06)}69%,96%{opacity:.92}100%{opacity:0;transform:scale(1)}}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media(max-width:900px){
   .nav{display:none}
-  header.top{grid-template-columns:auto 1fr}.top .mark{grid-column:1}.top .right{grid-column:2}
-  .story .wrap{grid-template-columns:minmax(0,1fr)}
-  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);gap:10px;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .strip figure{flex:0 0 72%;scroll-snap-align:start}
-  .strip .ph:nth-child(even){margin-top:0}
+  header.top{grid-template-columns:auto 1fr}.top .logo{grid-column:1}.top .right{grid-column:2}
+  .slides{grid-template-columns:minmax(0,1fr)}
+  .slides img{grid-area:1/1}
+  .slides img:first-child{animation:kb 8s ease-out 2s both}
+  .slides img:nth-child(2){opacity:0;animation:cycle 15s ease 2s infinite}
+  .slides img:nth-child(3){opacity:0;animation:cycle3 15s ease 2s infinite}
+  .story .wrap,.set,.kb .wrap,.size .wrap,.order .wrap{grid-template-columns:minmax(0,1fr)}
+  .set:nth-child(even) .mist{order:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}
   .chead{grid-template-columns:minmax(0,1fr)}
   .sheet{grid-template-columns:minmax(0,1fr)}.sheet .ph{aspect-ratio:4/5}
   dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:94dvh}
-  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:12px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px) calc(10px + var(--sb));background:rgba(11,9,9,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:12px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px) calc(10px + var(--sb));background:rgba(11,9,9,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s}
   .bar.on{transform:none}
   .bar .btn{min-height:46px;padding:0 22px}
   footer{padding-bottom:calc(100px + var(--sb))}
 }
 @media(max-width:560px){
-  .item .row{flex-direction:column;gap:2px}.item .nm{font-size:17px}
-  .facts{grid-template-columns:minmax(0,1fr)}.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:minmax(0,1fr)}
+  .item .row{flex-direction:column;gap:2px}.item .nm{font-size:20px}
   .hero .cap .wrap>div:last-child{display:none}
+  th,td{padding:10px 7px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.mist img{filter:none;transform:none}.intro{display:none}
+  .slides img{opacity:.92}
+}
 </style>
 </head>
-<body>
+<body class="lock">
+<div class="intro" id="intro" aria-hidden="true"><img src="images/logo.png" alt=""><p>Harum Sundal Malam</p></div>
+
 <header class="top pad" id="hdr">
-  <nav class="nav"><a href="#story">Collection</a><a href="#look">Lookbook</a><a href="#catalog">Catalog</a></nav>
-  <a class="mark" href="#top" aria-label="ROH;SOTT home">Roh;Sott</a>
+  <nav class="nav"><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size guide</a></nav>
+  <a class="logo" href="#top" aria-label="ROH;SOTT home"><img src="images/logo.png" alt="ROH;SOTT"></a>
   <a class="right link form" href="#" target="_blank" rel="noopener">Preorder</a>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="ph" data-img="hero" data-pos="50% 30%" data-alt="Harum Sundal Malam campaign"></div>
+<section class="hero" id="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="images/set-juwita.jpg" alt=""><img src="images/set-embun.jpg" alt=""><img src="images/set-gelita.jpg" alt="">
+  </div>
+  <video id="vid" muted loop playsinline preload="auto" aria-label="Harum Sundal Malam runway film"><source src="video/hsm.mp4" type="video/mp4"></video>
+  <button class="sound" id="sound" aria-pressed="false">Sound on</button>
   <div class="cap pad"><div class="wrap">
-    <div><p class="small" style="margin:0 0 8px;color:#d8cfc4">Shown 5 December 2026 · Kuala Lumpur</p><h1 class="disp">Harum<br><span class="it">Sundal Malam</span></h1><p>Nusantara Gothic. Preorder now open.</p></div>
-    <div><a class="btn" href="#catalog">Shop the collection</a></div>
+    <div><p class="small" style="margin:0 0 10px;color:#ddd3c8">Gotik Nusantara · Kuala Lumpur</p><h1 class="disp">Harum<br><span class="it">Sundal Malam</span></h1><p>The first gothic collection from ROH;SOTT. Preorder now open.</p></div>
+    <div><a class="btn" href="#sets">View the sets</a></div>
   </div></div>
 </section>
 
 <section class="story pad" id="story"><div class="wrap">
-  <h2 class="disp">The scent<br><span class="it">before she appears</span></h2>
-  <div>
+  <h2 class="disp rv">The scent<br><span class="it">before she appears</span></h2>
+  <div class="rv">
     <p class="lead">Sundal malam, the tuberose, opens only after dark. In Malay folklore its perfume is the first sign that the Pontianak is near.</p>
-    <p>Harum Sundal Malam dresses that moment. The kebaya, the most familiar silhouette of the Nusantara wardrobe, is cut close and sharpened. Corsetry holds the body like a vow. The pareo falls like a shroud.</p>
-    <p>Shown for the first time at MOTOU KL on 5 December 2026, the collection comes in three colours: red for the limited edition, purple and black for the core set.</p>
-    <div class="facts"><div><b>Nine pieces</b><span class="small">Full sets and separates</span></div><div><b>Three colours</b><span class="small">Red, purple, black</span></div><div><b>Made in KL</b><span class="small">By ROH;SOTT</span></div></div>
+    <p>Harum Sundal Malam dresses that moment. The kebaya, the most familiar silhouette of the Nusantara wardrobe, is laced into a corset, opened with bell sleeves and finished in lace. The pareo falls in batik florals like a shroud.</p>
+    <p>First shown at MOTOU KL on 5 December 2026, the collection comes as three sets: Juwita, Embun and Gelita.</p>
   </div>
+</div></section>
+
+<section class="sets pad" id="sets"><div class="wrap">
+  <div class="shead rv"><h2 class="disp">The three sets</h2><span class="small">Kebaya top, corset and pareo skirt</span></div>
+  <div id="setList"></div>
+</div></section>
+
+<section class="kb pad"><div class="wrap">
+  <div class="rv"><h2 class="disp">One kebaya,<br><span class="it">three colours</span></h2><p>Purple, red and black. Lace bodice, laced corset front and bell sleeves that fall past the hand.</p><p class="small">Design drawing by ROH;SOTT.</p></div>
+  <div class="mist"><img src="images/sketch.jpg" alt="Drawing of the Harum Sundal Malam kebaya in purple, red and black" loading="lazy"></div>
 </div></section>
 
 <div class="rebung"></div>
 
-<section class="look pad" id="look" style="padding-top:clamp(56px,8vw,100px)"><div class="wrap">
-  <div class="lhead"><h2 class="disp">Lookbook</h2><a class="link small" href="https://www.instagram.com/rohsott/" target="_blank" rel="noopener">More on Instagram</a></div>
-  <div class="strip">
-    <figure><div class="ph" data-img="look-1" data-alt="Look 1"></div><figcaption>Look 01</figcaption></figure>
-    <figure><div class="ph" data-img="look-2" data-alt="Look 2"></div><figcaption>Look 02</figcaption></figure>
-    <figure><div class="ph" data-img="look-3" data-alt="Look 3"></div><figcaption>Look 03</figcaption></figure>
-    <figure><div class="ph" data-img="look-4" data-alt="Look 4"></div><figcaption>Look 04</figcaption></figure>
-  </div>
-</div></section>
-
 <section class="cat pad" id="catalog"><div class="wrap">
-  <div class="chead">
-    <div><h2 class="disp">Catalog</h2><p class="small" style="margin:8px 0 0">Prices in Malaysian ringgit. Select a piece for details.</p></div>
+  <div class="chead rv">
+    <div><h2 class="disp">Catalog</h2><p class="small" style="margin:8px 0 0">Buy a full set, or each piece on its own. Prices in ringgit.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the catalog"></div>
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="pre pad" id="preorder"><div class="wrap">
-  <h2 class="disp">Preorder<br><span class="it">is open</span></h2>
-  <p>Orders are taken through one short form. Choose your pieces, check the measurement chart inside, and ROH;SOTT will contact you to confirm.</p>
-  <a class="btn form" href="#" target="_blank" rel="noopener">Open the preorder form</a>
-  <div class="steps"><div><b>Choose</b><span>A full set, or pieces from the catalog.</span></div><div><b>Measure</b><span>Use the size chart in the form.</span></div><div><b>Submit</b><span>We confirm your order with you.</span></div></div>
+<section class="size pad" id="size"><div class="wrap">
+  <div class="rv"><h2 class="disp">Size guide</h2><p class="small" style="margin:0">Measurements in inches.</p></div>
+  <div class="scroll rv"><table>
+    <thead><tr><th>Inches</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr></thead>
+    <tbody id="sizeBody"></tbody>
+  </table></div>
+</div></section>
+
+<section class="order pad" id="order"><div class="wrap">
+  <div class="rv"><h2 class="disp">Preorder<br><span class="it">is open</span></h2><a class="btn form" href="#" target="_blank" rel="noopener">Open the preorder form</a></div>
+  <ol class="rv">
+    <li>Fill in the preorder form with your pieces and size.</li>
+    <li>Fill in your information.</li>
+    <li>Make payment.</li>
+    <li>An email will be sent within 1 week to confirm your order.</li>
+    <li>All orders are preorders, completed 3 months after confirmation.</li>
+  </ol>
 </div></section>
 </main>
 
 <div class="rebung"></div>
 <footer class="pad"><div class="wrap">
-  <span class="mark">Roh;Sott</span>
+  <img src="images/logo.png" alt="ROH;SOTT">
   <nav><a href="https://www.instagram.com/rohsott/" target="_blank" rel="noopener">Instagram</a><a href="https://linktr.ee/Rossot" target="_blank" rel="noopener">Linktree</a><a class="form" href="#" target="_blank" rel="noopener">Preorder</a></nav>
   <span class="small">Kuala Lumpur, Malaysia</span>
 </div></footer>
 
-<div class="bar" id="bar"><span><span class="disp it" style="font-size:18px">Sundal Malam</span><br><span class="small">From RM 219</span></span><a class="btn form" href="#" target="_blank" rel="noopener">Preorder</a></div>
+<div class="bar" id="bar"><span><span class="disp it" style="font-size:20px">Harum Sundal Malam</span><br><span class="small">Sets from RM 1,252</span></span><a class="btn form" href="#" target="_blank" rel="noopener">Preorder</a></div>
 
 <dialog id="dlg" aria-label="Piece details"><button class="close" id="close" aria-label="Close">×</button><div class="sheet" id="sheet"></div></dialog>
 
 <script>
 {
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdwS4YhGAOrvQn2KEmW1spx2T0I_Yr-LeFVfNNy8V_Bpx66lQ/viewform";
-document.querySelectorAll('a.form').forEach(a=>a.href=FORM);
 const COL={Red:'#8e1222',Purple:'#4b2058',Black:'#0a0808'};
 const rm=n=>'RM '+n.toLocaleString('en-MY');
+const dot=c=>`<span class="dot" style="background:${COL[c]}"></span>`;
+const sets=[
+ {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]},
+ {id:'embun',name:'Embun',col:'Purple',p:1252,d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
+ {id:'gelita',name:'Gelita',col:'Black',p:1252,d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]}];
+document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const items=[
- {id:'set-red',type:'Sets',name:'Limited Edition Set',col:['Red'],p:1512,ltd:1,d:'The full look in red: kebaya top, corset and pareo skirt. Made in a limited number.'},
- {id:'set-black',type:'Sets',name:'Full Set',col:['Black'],p:1252,d:'Kebaya top, corset and pareo skirt in black.'},
- {id:'set-purple',type:'Sets',name:'Full Set',col:['Purple'],p:1252,d:'Kebaya top, corset and pareo skirt in purple.'},
- {id:'kebaya-red',type:'Kebaya',name:'Kebaya Top',col:['Red'],p:442,d:'The signature kebaya, cut close to the body, in the limited red.'},
- {id:'kebaya-purple',type:'Kebaya',name:'Kebaya Top',col:['Purple'],p:219,d:'The signature kebaya in purple.'},
- {id:'kebaya-black',type:'Kebaya',name:'Kebaya Top',col:['Black'],p:219,d:'The signature kebaya in black.'},
- {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Structured corset in red. Wear it alone or under the kebaya.'},
- {id:'corset-black',type:'Corsets',name:'Corset',col:['Black'],p:832,d:'Structured corset in black. Wear it alone or under the kebaya.'},
- {id:'pareo',type:'Skirts',name:'Pareo Skirt',col:['Red','Purple','Black'],p:277,d:'Draped pareo skirt, available in red, purple or black.'}];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function frame(el,id,alt,pos){
-  el.innerHTML=`<div class="ghost">${esc(alt)}</div>`;
-  const im=new Image();im.alt=alt;im.decoding='async';if(pos)im.style.objectPosition=pos;
-  im.onload=()=>{el.querySelector('.ghost')?.remove();el.prepend(im)};
-  im.src=`images/${id}.jpg`;
-}
-document.querySelectorAll('[data-img]').forEach(el=>frame(el,el.dataset.img,el.dataset.alt,el.dataset.pos));
-const dots=c=>`<span class="dots">${c.map(x=>`<span class="dot" style="background:${COL[x]}"></span>`).join('')}<span>${c.join(', ')}</span></span>`;
+ ...sets.map(s=>({id:'set-'+s.id,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
+ {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with a red corset front and bell sleeves. From the Juwita set.'},
+ {id:'kebaya-purple',type:'Kebaya',name:'Kebaya top',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
+ {id:'kebaya-black',type:'Kebaya',name:'Kebaya top',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
+ {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Laced corset in red. Wear it over the kebaya or on its own.'},
+ {id:'corset-black',type:'Corsets',name:'Corset',col:['Black'],p:832,d:'Laced corset in black. Wear it over the kebaya or on its own.'},
+ {id:'pareo',type:'Skirts',name:'Pareo skirt',col:['Red','Purple','Black'],p:277,d:'Draped batik pareo skirt. Available in red, purple or black.'}];
 const types=['All','Sets','Kebaya','Corsets','Skirts'];let cur='All';
 const fEl=document.getElementById('filters'),grid=document.getElementById('grid');
 function render(){
   fEl.innerHTML=types.map(t=>`<button aria-pressed="${t===cur}">${t}</button>`).join('');
   fEl.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=types[i];render()});
   const list=items.filter(i=>cur==='All'||i.type===cur);
-  grid.innerHTML=list.map(it=>`<button class="item" data-id="${it.id}"><div class="ph" data-k="${it.id}">${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${esc(it.name)}</span><span class="pr">${rm(it.p)}</span></span>${dots(it.col)}</button>`).join('')||'<p class="none">Nothing here yet.</p>';
-  grid.querySelectorAll('.item').forEach(b=>{const it=items.find(i=>i.id===b.dataset.id);const ph=b.querySelector('.ph');const f=ph.innerHTML;frame(ph,it.id,`${it.name}, ${it.col.join(', ')}`);ph.insertAdjacentHTML('beforeend',f);b.onclick=()=>show(it)});
+  grid.innerHTML=list.map((it,k)=>`<button class="item" style="animation-delay:${k*60}ms" data-id="${it.id}"><div class="ph"><img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${it.name}</span><span class="pr">${rm(it.p)}</span></span><span class="dots">${it.col.map(dot).join('')}<span>${it.col.join(', ')}</span></span></button>`).join('');
+  grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(items.find(i=>i.id===b.dataset.id)));
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){
-  sheet.innerHTML=`<div class="ph" id="sp"></div><div class="body"><span class="small">${it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${esc(it.name)}</h3>${dots(it.col)}<span class="pr">${rm(it.p)}</span><p style="margin:0;color:#cfc6bb">${esc(it.d)}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. The measurement chart is inside the form.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
-  frame(document.getElementById('sp'),it.id,`${it.name}, ${it.col.join(', ')}`);
+  sheet.innerHTML=`<div class="ph"><img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}"></div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3><span class="dots">${it.col.map(dot).join('')}<span>${it.col.join(', ')}</span></span><span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size guide</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
 document.getElementById('close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 render();
+const size=[['Shoulder',14,15,16,17,18],['Sleeve length',27,28,29,30,31],['Armhole',15,17,19,22,24],['Bust',29,33,35,42,44],['Waist',23,25,27,39,41],['Hip',34,36,38,46,50],['Top length',31,32,33,34,35]];
+document.getElementById('sizeBody').innerHTML=size.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+document.querySelectorAll('a.form').forEach(a=>a.href=FORM);
+// intro plays on every visit
+const intro=document.getElementById('intro');
+const end=()=>{intro.classList.add('done');document.body.classList.remove('lock')};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)end();else{setTimeout(end,2300);intro.onclick=end}
+// runway film autoplays muted on every visit once video/hsm.mp4 is added
+const hero=document.getElementById('hero'),vid=document.getElementById('vid'),snd=document.getElementById('sound');
+vid.addEventListener('playing',()=>hero.classList.add('vid'));
+vid.querySelector('source').addEventListener('error',()=>vid.remove());
+if(!reduce){vid.autoplay=true;vid.play().catch(()=>{})}
+snd.onclick=()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!vid.muted));if(!vid.muted)vid.play().catch(()=>{})};
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv,.mist').forEach(el=>io.observe(el));
 const hdr=document.getElementById('hdr'),bar=document.getElementById('bar');
 const onScroll=()=>{const y=scrollY,h=innerHeight;hdr.classList.toggle('solid',y>40);bar.classList.toggle('on',y>h*.8&&y<document.body.scrollHeight-h*1.6)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();

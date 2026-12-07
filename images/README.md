@@ -1,13 +1,13 @@
 # Photos
 
-Drop photos here as `.jpg` with these exact names. The site picks them up automatically;
-until a file exists, a quiet named frame shows in its place.
+Cropped from ROH;SOTT's Instagram posts for Harum Sundal Malam (status bars and Instagram buttons removed).
 
-| File | Where it shows | Crop |
-|---|---|---|
-| hero.jpg | Full-screen opening image | Portrait or landscape, at least 1600px wide |
-| look-1.jpg … look-4.jpg | Lookbook strip | Portrait 3:4 |
-| set-red.jpg, set-black.jpg, set-purple.jpg | Full sets | Portrait 3:4 |
-| kebaya-red.jpg, kebaya-purple.jpg, kebaya-black.jpg | Kebaya tops | Portrait 3:4 |
-| corset-red.jpg, corset-black.jpg | Corsets | Portrait 3:4 |
-| pareo.jpg | Pareo skirt | Portrait 3:4 |
+| File | Used for |
+|---|---|
+| logo.png | ROH;SOTT logo (bone colour, transparent) |
+| set-juwita.jpg, set-embun.jpg, set-gelita.jpg | Hero, the three sets, catalog |
+| kebaya-red.jpg, kebaya-purple.jpg, kebaya-black.jpg | Kebaya tops (from the design drawing) |
+| corset-red.jpg, corset-black.jpg, pareo.jpg | Corsets and pareo (cropped from runway photos) |
+| sketch.jpg | "One kebaya, three colours" section |
+
+To swap a photo, replace the file with a portrait (3:4) `.jpg` of the same name.
