@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0909">
 <title>ROH;SOTT · Harum Sundal Malam</title>
-<meta name="description" content="Harum Sundal Malam by ROH;SOTT. Gotik Nusantara from Kuala Lumpur. Juwita, Embun and Gelita sets, now open for preorder.">
+<meta name="description" content="Harum Sundal Malam by ROH;SOTT. Gotik Nusantara from Kuala Lumpur. Gelita, Embun and Juwita sets, now open for preorder.">
 <meta property="og:title" content="ROH;SOTT · Harum Sundal Malam">
-<meta property="og:image" content="images/set-juwita.jpg">
+<meta property="og:image" content="images/set-gelita.jpg">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <style>
 /* VOICE: quiet luxury; a fashion house at midnight, Malay tradition under black lace
    IDEA: the printed lookbook handed out after the show: big runway photographs, small captions, the brand's own mark
-   PICTURE: the runway itself, moving: reel or slow crossfade of Juwita, Embun and Gelita; pucuk rebung border from songket as the only ornament
+   PICTURE: the runway itself, moving: reel or slow crossfade of Gelita, Embun and Juwita; pucuk rebung border from songket as the only ornament
    COLOUR and TYPE: ink black, bone, one oxblood accent; ROH;SOTT logo, Cormorant display (matches their price cards), Jost text
    LAYOUT: logo intro, header, full-screen hero, story, three sets, kebaya colours, catalog, size guide, how to order, footer; sticky preorder bar on phones */
 :root{--bg:#0b0909;--bg2:#121010;--ink:#ece4d8;--soft:#cfc6bb;--mute:#968c84;--line:#2a2423;--ox:#7d1424;--sb:env(safe-area-inset-bottom,0px)}
@@ -357,7 +357,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 <main id="top">
 <section class="hero" id="hero">
   <div class="slides" aria-hidden="true">
-    <img src="images/set-juwita.jpg" alt=""><img src="images/set-embun.jpg" alt=""><img src="images/set-gelita.jpg" alt="">
+    <img src="images/set-gelita.jpg" alt=""><img src="images/set-embun.jpg" alt=""><img src="images/set-juwita.jpg" alt="">
   </div>
   <video id="vid" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" poster="video/poster.jpg" aria-label="Harum Sundal Malam film"><source src="video/hsm.mp4" type="video/mp4"></video>
   <div class="mistband" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><canvas id="petals" aria-hidden="true"></canvas>
@@ -374,7 +374,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   <div class="rv">
     <p class="lead">Sundal malam, the tuberose, opens only after dark. In Malay folklore its perfume is the first sign that the Pontianak is near.</p>
     <p>Harum Sundal Malam dresses that moment. The kebaya, the most familiar silhouette of the Nusantara wardrobe, is laced into a corset, opened with bell sleeves and finished in lace. The pareo falls in batik florals like a shroud.</p>
-    <p>First shown at MOTOU KL on 5 December 2026, the collection comes as three sets: Juwita, Embun and Gelita.</p>
+    <p>First shown at MOTOU KL on 5 December 2026, the collection comes as three sets: Gelita, Embun and Juwita.</p>
   </div>
 </div></section>
 
@@ -387,15 +387,15 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   </div>
 </div></section>
 
-<section class="sets pad" id="sets"><div class="moodbg" aria-hidden="true"><i class="m-red"></i><i class="m-purple"></i><i class="m-black"></i></div><div class="wrap">
+<section class="sets pad" id="sets"><div class="moodbg" aria-hidden="true"><i class="m-black"></i><i class="m-purple"></i><i class="m-red"></i></div><div class="wrap">
   <div class="shead rv"><h2 class="disp">The three sets</h2><span class="small">Kebaya top, corset and pareo skirt</span></div>
   <div class="mood" id="mood" role="group" aria-label="Choose a set by colour"></div>
   <div id="setList"></div>
 </div></section>
 
 <section class="kb pad"><div class="wrap">
-  <div class="rv"><h2 class="disp inc">One kebaya,<br><span class="it">three colours</span></h2><p>Purple, red and black. Lace bodice, laced corset front and bell sleeves that fall past the hand.</p><p class="small">Design drawing by ROH;SOTT.</p></div>
-  <div class="mist"><img src="images/sketch.jpg" alt="Drawing of the Harum Sundal Malam kebaya in purple, red and black" loading="lazy"></div>
+  <div class="rv"><h2 class="disp inc">One kebaya,<br><span class="it">three colours</span></h2><p>Black, purple and red. Lace bodice, laced corset front and bell sleeves that fall past the hand.</p><p class="small">Design drawing by ROH;SOTT.</p></div>
+  <div class="mist"><img src="images/sketch.jpg" alt="Drawing of the Harum Sundal Malam kebaya in black, purple and red" loading="lazy"></div>
 </div></section>
 
 <div class="rebung"></div>
@@ -465,17 +465,17 @@ const COL={Red:'#8e1222',Purple:'#4b2058',Black:'#0a0808'};
 const rm=n=>'RM '+n.toLocaleString('en-MY');
 const dot=c=>`<span class="dot" style="background:${COL[c]}"></span>`;
 const sets=[
- {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku terpuruk tak berteman,','Hadirku bersama syahdu haruman,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]},
+ {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'embun',name:'Embun',col:'Purple',p:1252,poem:['Sejuk kering ditemani gelap gelita,','Menanti saatnya,'],d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
- {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]}];
+ {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku terpuruk tak berteman,','Hadirku bersama syahdu haruman,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]}];
 document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const items=[
  ...sets.map(s=>({id:'set-'+s.id,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
- {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
- {id:'kebaya-purple',type:'Kebaya',name:'Kebaya top',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
  {id:'kebaya-black',type:'Kebaya',name:'Kebaya top',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
- {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Laced corset in red. Wear it over the kebaya or on its own.'},
+ {id:'kebaya-purple',type:'Kebaya',name:'Kebaya top',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
+ {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
  {id:'corset-black',type:'Corsets',name:'Corset',col:['Black'],p:832,d:'Laced corset in black. Wear it over the kebaya or on its own.'},
+ {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Laced corset in red. Wear it over the kebaya or on its own.'},
  {id:'pareo-black',type:'Skirts',name:'Pareo skirt',col:['Black','Purple','Red'],imgs:['pareo-black','pareo-purple','pareo-red'],p:277,d:'Draped batik pareo skirt. Available in black, purple or red.'}];
 const pics=it=>it.imgs?`<div class="multi">${it.imgs.map((m,k)=>`<img class="${k?'':'on'}" src="images/${m}.jpg" alt="${it.name}, ${it.col[k]}" loading="lazy">`).join('')}</div>`:`<img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">`;
 const cdots=it=>`<span class="dots${it.imgs?' cyc':''}">${it.col.map((c,k)=>`<span class="dot${it.imgs&&!k?' on':''}" style="background:${COL[c]}"></span>`).join('')}<span class="cn">${it.imgs?it.col[0]+' · also '+it.col.slice(1).join(', ').toLowerCase():it.col.join(', ')}</span></span>`;
