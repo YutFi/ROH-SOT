@@ -124,6 +124,8 @@ header.top.solid{background:rgba(11,9,9,.9);backdrop-filter:blur(10px);-webkit-b
 .item .row{display:flex;justify-content:space-between;gap:12px;padding-top:14px}
 .item .nm{font:400 22px/1.2 "Cormorant Garamond",serif}
 .item .pr{white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .ph .multi img,.sheet .ph .multi img{opacity:0;transition:opacity 1.2s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.item .ph .multi img.on,.sheet .ph .multi img.on{opacity:1}
+.cyc .dot{transition:transform .4s,box-shadow .4s}.cyc .dot.on{transform:scale(1.25);box-shadow:0 0 0 2px var(--bg),0 0 0 3px #8a7f78}
 .dots{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:14px;color:var(--mute)}
 /* size */
 .size{background:var(--bg2);border-top:1px solid var(--line);padding-block:clamp(64px,9vw,120px)}
@@ -153,7 +155,7 @@ dialog[open]{animation:sheet .45s cubic-bezier(.2,.7,.2,1)}
 dialog::backdrop{background:rgba(5,3,3,.8)}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sheet .ph{aspect-ratio:3/4;position:relative;background:#151112}
-.sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet .ph .multi,.item .ph .multi{position:absolute;inset:0}.sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet .body{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px}
 .sheet h3{font-size:clamp(34px,3.6vw,46px)}
 .sheet .pr{font:400 28px "Cormorant Garamond",serif}
@@ -289,24 +291,26 @@ const sets=[
 document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const items=[
  ...sets.map(s=>({id:'set-'+s.id,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
- {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with a red corset front and bell sleeves. From the Juwita set.'},
+ {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
  {id:'kebaya-purple',type:'Kebaya',name:'Kebaya top',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
  {id:'kebaya-black',type:'Kebaya',name:'Kebaya top',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
  {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Laced corset in red. Wear it over the kebaya or on its own.'},
  {id:'corset-black',type:'Corsets',name:'Corset',col:['Black'],p:832,d:'Laced corset in black. Wear it over the kebaya or on its own.'},
- {id:'pareo',type:'Skirts',name:'Pareo skirt',col:['Red','Purple','Black'],p:277,d:'Draped batik pareo skirt. Available in red, purple or black.'}];
+ {id:'pareo-black',type:'Skirts',name:'Pareo skirt',col:['Black','Purple','Red'],imgs:['pareo-black','pareo-purple','pareo-red'],p:277,d:'Draped batik pareo skirt. Available in black, purple or red.'}];
+const pics=it=>it.imgs?`<div class="multi">${it.imgs.map((m,k)=>`<img class="${k?'':'on'}" src="images/${m}.jpg" alt="${it.name}, ${it.col[k]}" loading="lazy">`).join('')}</div>`:`<img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">`;
+const cdots=it=>`<span class="dots${it.imgs?' cyc':''}">${it.col.map((c,k)=>`<span class="dot${it.imgs&&!k?' on':''}" style="background:${COL[c]}"></span>`).join('')}<span class="cn">${it.imgs?it.col[0]+' · also '+it.col.slice(1).join(', ').toLowerCase():it.col.join(', ')}</span></span>`;
 const types=['All','Sets','Kebaya','Corsets','Skirts'];let cur='All';
 const fEl=document.getElementById('filters'),grid=document.getElementById('grid');
 function render(){
   fEl.innerHTML=types.map(t=>`<button aria-pressed="${t===cur}">${t}</button>`).join('');
   fEl.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=types[i];render()});
   const list=items.filter(i=>cur==='All'||i.type===cur);
-  grid.innerHTML=list.map((it,k)=>`<button class="item" style="animation-delay:${k*60}ms" data-id="${it.id}"><div class="ph"><img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${it.name}</span><span class="pr">${rm(it.p)}</span></span><span class="dots">${it.col.map(dot).join('')}<span>${it.col.join(', ')}</span></span></button>`).join('');
+  grid.innerHTML=list.map((it,k)=>`<button class="item" style="animation-delay:${k*60}ms" data-id="${it.id}"><div class="ph">${pics(it)}${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${it.name}</span><span class="pr">${rm(it.p)}</span></span>${cdots(it)}</button>`).join('');
   grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(items.find(i=>i.id===b.dataset.id)));
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){
-  sheet.innerHTML=`<div class="ph"><img src="images/${it.id}.jpg" alt="${it.name}, ${it.col.join(', ')}"></div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3><span class="dots">${it.col.map(dot).join('')}<span>${it.col.join(', ')}</span></span><span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size guide</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size guide</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
@@ -327,6 +331,9 @@ vid.addEventListener('playing',()=>hero.classList.add('vid'));
 vid.querySelector('source').addEventListener('error',()=>vid.remove());
 if(!reduce){vid.autoplay=true;vid.play().catch(()=>{})}
 snd.onclick=()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!vid.muted));if(!vid.muted)vid.play().catch(()=>{})};
+// pareo colour slideshow
+let tick=0;
+if(!reduce)setInterval(()=>{tick++;document.querySelectorAll('.multi').forEach(m=>{const im=m.querySelectorAll('img'),i=tick%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));const d=m.closest('.item,.sheet')?.querySelector('.cyc');if(d){d.querySelectorAll('.dot').forEach((x,k)=>x.classList.toggle('on',k===i));d.querySelector('.cn').textContent=im[i].alt.split(', ').pop()}})},2800);
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv,.mist').forEach(el=>io.observe(el));
