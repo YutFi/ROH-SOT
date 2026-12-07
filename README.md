@@ -2,7 +2,7 @@
 
 Website for ROH;SOTT, a Nusantara Gothic fashion label from Kuala Lumpur.
 
-**Live site: https://yutfi.github.io/ROH-SOT/**
+**Live site: https://yutfi.github.io/ROH-SOTT/**
 
 Harum Sundal Malam collection catalog and preorder (Juwita, Embun, Gelita).
 

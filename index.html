@@ -235,6 +235,39 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 .bigplay{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%);display:none;width:92px;height:92px;border-radius:50%;background:rgba(11,9,9,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(236,228,216,.55);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;font:400 12px Jost,sans-serif;gap:4px}
 .bigplay::before{content:"";width:0;height:0;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .hero.blocked .bigplay{display:flex}
+
+/* size finder + follow */
+.finder{margin-top:26px;display:grid;gap:16px;max-width:460px}
+.unit{display:flex;gap:22px}
+.unit button{background:none;border:0;color:var(--mute);font:300 15px Jost,sans-serif;min-height:44px;padding:0;border-bottom:1px solid transparent;cursor:pointer}
+.unit button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.fields input{width:100%;min-height:50px;padding:0 12px;background:#0d0a0a;border:1px solid var(--line);color:var(--ink);font:300 18px Jost,sans-serif;border-radius:0;-webkit-appearance:none;appearance:none}
+.fields input:focus{outline:1px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
+.res{border-top:1px solid var(--line);padding-top:16px;min-height:150px}
+.res .hint{color:var(--mute);font-size:15px;margin:0}
+.res .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.res .sz{font:400 clamp(64px,12vw,92px)/1 "Cormorant Garamond",serif}
+.res .lbl{color:var(--soft)}
+.res ul{list-style:none;margin:12px 0;padding:0;font-size:15px;color:var(--soft)}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.res li b{font-weight:400;color:var(--ink)}
+.res .warn{color:#d9a3aa;font-size:14px;margin:8px 0}
+.res .note{font-size:13px;color:var(--mute);margin:10px 0 0}
+th.hl,td.hl{background:rgba(125,20,36,.28);color:var(--ink)}
+.follow{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.follow .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:start}
+.follow h2{font-size:clamp(38px,5vw,68px)}
+.flinks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.flinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .35s ease,color .35s}
+.flinks a:hover,.flinks a:focus-visible{padding-left:14px}
+.flinks .t{font:400 clamp(26px,4vw,38px)/1.1 "Cormorant Garamond",serif}
+.flinks .d{display:block;font:300 14px Jost,sans-serif;color:var(--mute);margin-top:2px}
+.flinks .ar{font:300 24px Jost,sans-serif;color:var(--mute);transition:transform .35s}
+.flinks a:hover .ar{transform:translateX(6px)}
+@media(max-width:900px){.follow .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.fields{gap:8px}.fields input{padding:0 8px;font-size:17px}}
 /* chapters, colour mood, haunted trail */
 .sets{position:relative}
 .sets>.wrap{position:relative;z-index:1}
@@ -281,14 +314,14 @@ body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black
 
 <header class="top pad" id="hdr">
   <button class="menubtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
-  <nav class="nav"><a href="#films">Films</a><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size guide</a></nav>
+  <nav class="nav"><a href="#films">Films</a><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size finder</a><a href="#follow">Follow</a></nav>
   <a class="logo" href="#top" aria-label="ROH;SOTT home"><img src="images/logo.png" alt="ROH;SOTT"></a>
   <a class="right link form" href="#" target="_blank" rel="noopener">Preorder</a>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <button class="mx" id="menuX" aria-label="Close menu">×</button>
-  <a class="m" style="--i:0" href="#films">Films</a><a class="m" style="--i:1" href="#sets">The sets</a><a class="m" style="--i:2" href="#catalog">Catalog</a><a class="m" style="--i:3" href="#size">Size guide</a><a class="m form" style="--i:4" href="#" target="_blank" rel="noopener">Preorder</a>
+  <a class="m" style="--i:0" href="#films">Films</a><a class="m" style="--i:1" href="#sets">The sets</a><a class="m" style="--i:2" href="#catalog">Catalog</a><a class="m" style="--i:3" href="#size">Size finder</a><a class="m" style="--i:4" href="#follow">Follow</a><a class="m form" style="--i:5" href="#" target="_blank" rel="noopener">Preorder</a>
   <small>ROH;SOTT · Kuala Lumpur</small>
 </div>
 
@@ -347,8 +380,17 @@ body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black
 </div></section>
 
 <section class="size pad" id="size"><div class="wrap">
-  <div class="rv"><h2 class="disp">Size guide</h2><p class="small" style="margin:0">Measurements in inches.</p></div>
-  <div class="scroll rv"><table>
+  <div class="rv"><h2 class="disp inc">Size finder</h2><p class="small" style="margin:0">Enter your measurements and we suggest a size from the chart. The chart is in inches.</p>
+    <form class="finder" id="finder" onsubmit="return false" novalidate>
+      <div class="unit" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="true">Inches</button><button type="button" data-u="cm" aria-pressed="false">Centimetres</button></div>
+      <div class="fields">
+        <label>Bust<input id="f-bust" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Waist<input id="f-waist" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Hip<input id="f-hip" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      </div>
+      <div class="res" id="res" aria-live="polite"><p class="hint">Add your bust, waist and hip to see your size.</p></div>
+    </form></div>
+  <div class="scroll rv"><table id="chart">
     <thead><tr><th>Inches</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr></thead>
     <tbody id="sizeBody"></tbody>
   </table></div>
@@ -364,12 +406,21 @@ body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black
     <li>All orders are preorders, completed 3 months after confirmation.</li>
   </ol>
 </div></section>
+
+<section class="follow pad" id="follow"><div class="wrap">
+  <div class="rv"><h2 class="disp inc">Follow the house</h2><p class="small" style="margin:0;max-width:40ch">New drops, behind the scenes and collaborations from ROH;SOTT.</p></div>
+  <ul class="flinks rv">
+    <li><a href="https://tr.ee/ojTBjbv-DM" target="_blank" rel="noopener noreferrer"><span><span class="t">Instagram</span><span class="d">@rohsott</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://tr.ee/fkikQcAdTd" target="_blank" rel="noopener noreferrer"><span><span class="t">TikTok</span><span class="d">Films and fittings</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://tr.ee/L233h3nFgz" target="_blank" rel="noopener noreferrer"><span><span class="t">Collaborate</span><span class="d">Work with ROH;SOTT</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+  </ul>
+</div></section>
 </main>
 
 <div class="rebung"></div>
 <footer class="pad"><div class="wrap">
   <img src="images/logo.png" alt="ROH;SOTT">
-  <nav><a href="https://www.instagram.com/rohsott/" target="_blank" rel="noopener">Instagram</a><a href="https://linktr.ee/Rossot" target="_blank" rel="noopener">Linktree</a><a class="form" href="#" target="_blank" rel="noopener">Preorder</a></nav>
+  <nav><a href="https://tr.ee/ojTBjbv-DM" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://tr.ee/fkikQcAdTd" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://tr.ee/L233h3nFgz" target="_blank" rel="noopener noreferrer">Collaborate</a><a href="https://linktr.ee/Rossot" target="_blank" rel="noopener">Linktree</a><a class="form" href="#" target="_blank" rel="noopener">Preorder</a></nav>
   <span class="small">Kuala Lumpur, Malaysia</span>
 </div></footer>
 
@@ -410,7 +461,7 @@ function render(){
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){sfx.bell(220,.08);
-  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size guide</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
@@ -521,6 +572,38 @@ document.getElementById('setList').addEventListener('pointerup',e=>{if(!sd)retur
   b.onclick=()=>set(true);x.onclick=()=>set(false);
   m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+}
+
+// size finder: matches bust, waist and hip to the chart (smallest size whose chart value is at least yours)
+{
+  const SZ=['XS','S','M','L','XL'],ch={Bust:size[3].slice(1),Waist:size[4].slice(1),Hip:size[5].slice(1)};
+  const rowOf=n=>size.find(r=>r[0]===n).slice(1);
+  const ids={Bust:'f-bust',Waist:'f-waist',Hip:'f-hip'},res=document.getElementById('res'),tbl=document.getElementById('chart');
+  let unit='in';
+  const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN};
+  const pick=(a,v)=>{for(let i=0;i<a.length;i++)if(v<=a[i])return i;return -1};
+  const mark=i=>tbl.querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((c,k)=>c.classList.toggle('hl',i>=0&&k===i+1)));
+  function calc(){
+    const e=[];let bad='';
+    for(const k of Object.keys(ids)){const raw=document.getElementById(ids[k]).value.trim();if(!raw)continue;let v=num(raw);if(isNaN(v)||v<=0){bad=`Please enter ${k.toLowerCase()} as a number.`;continue}if(unit==='cm')v=Math.round(v/2.54*10)/10;if(v<18||v>70){bad=`${k} looks out of range. Check the unit and try again.`;continue}e.push([k,v])}
+    if(bad){res.innerHTML=`<p class="warn">${bad}</p>`;mark(-1);return}
+    if(!e.length){res.innerHTML='<p class="hint">Add your bust, waist and hip to see your size.</p>';mark(-1);return}
+    const rows=e.map(([k,v])=>({k,v,i:pick(ch[k],v)}));
+    if(rows.some(r=>r.i<0)){const r=rows.find(x=>x.i<0);res.innerHTML=`<p class="warn">Your ${r.k.toLowerCase()} (${r.v} in) is above our largest size (XL ${ch[r.k][4]} in). Please message ROH;SOTT on Instagram before ordering.</p>`;mark(-1);return}
+    const idx=Math.max(...rows.map(r=>r.i));
+    const tight=rows.some(r=>r.i===idx&&idx<4&&ch[r.k][idx]-r.v<1);
+    const spread=idx-Math.min(...rows.map(r=>r.i));
+    const miss=['Bust','Waist','Hip'].filter(k=>!rows.some(r=>r.k===k));
+    let h=`<div class="big"><span class="sz">${SZ[idx]}</span><span class="lbl">suggested size</span></div><ul>`;
+    h+=rows.map(r=>`<li><span>${r.k} ${r.v} in</span><b>${SZ[r.i]} (chart ${ch[r.k][r.i]} in)</b></li>`).join('')+'</ul>';
+    if(miss.length)h+=`<p class="warn">Add your ${miss.join(' and ').toLowerCase()} for a better match.</p>`;
+    if(tight)h+=`<p class="warn">Close to the edge of ${SZ[idx]}. If you like more room, consider ${SZ[idx+1]}.</p>`;
+    if(spread>=2)h+=`<p class="warn">Your measurements fall across several sizes. Choose the larger size or message ROH;SOTT before ordering.</p>`;
+    h+=`<p class="note">Also check the rest of the ${SZ[idx]} column: shoulder ${rowOf('Shoulder')[idx]} in, sleeve length ${rowOf('Sleeve length')[idx]} in, armhole ${rowOf('Armhole')[idx]} in, top length ${rowOf('Top length')[idx]} in. This is a guide, so check the chart if you are between sizes.</p>`;
+    res.innerHTML=h;mark(idx);
+  }
+  Object.values(ids).forEach(i=>document.getElementById(i).addEventListener('input',calc));
+  document.querySelectorAll('.unit button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;document.querySelectorAll('.unit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()});
 }
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
