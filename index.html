@@ -402,7 +402,7 @@ const hero=document.getElementById('hero'),vid=document.getElementById('vid'),sn
 vid.addEventListener('playing',()=>hero.classList.add('vid'));
 vid.querySelector('source').addEventListener('error',()=>vid.remove());
 // sound: try to autoplay with sound; browsers often refuse, so fall back to muted and start sound on the first tap or key
-const setSound=on=>{sfx.on=on;vid.muted=!on;snd.textContent=on?'Sound off':'Sound on';snd.setAttribute('aria-pressed',String(on));if(on){if(vid.isConnected)vid.play().catch(()=>{});if(!sfx.ac){const A=window.AudioContext||window.webkitAudioContext;if(A)sfx.ac=new A()}if(sfx.ac&&sfx.ac.state==='suspended')sfx.ac.resume()}};
+const setSound=on=>{sfx.on=on;vid.muted=!on;snd.textContent=on?'Sound off':'Sound on';snd.setAttribute('aria-pressed',String(on));if(!on&&typeof sync==='function')sync();if(on){if(vid.isConnected)vid.play().catch(()=>{});if(!sfx.ac){const A=window.AudioContext||window.webkitAudioContext;if(A)sfx.ac=new A()}if(sfx.ac&&sfx.ac.state==='suspended')sfx.ac.resume()}};
 sfx.bell=(f=293.66,vol=.1)=>{const ac=sfx.ac;if(!sfx.on||!ac)return;const t=ac.currentTime,m=ac.createGain();m.gain.value=1;m.connect(ac.destination);[[1,1,1.8],[2.76,.5,2.4],[5.4,.25,3.2]].forEach(([r,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.1)})};
 if(!reduce){
   vid.autoplay=true;vid.muted=false;
@@ -410,7 +410,11 @@ if(!reduce){
   const muted=()=>{vid.muted=true;vid.play().catch(()=>{});const arm=e=>{if(e.target.closest&&e.target.closest('#sound'))return;if(!sfx.on)setSound(true);['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,arm))};['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,arm,{passive:true}))};
   if(p&&p.then)p.then(()=>setSound(true)).catch(muted);else muted();
 }
-new IntersectionObserver(es=>{if(!reduce&&vid.isConnected)es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(hero);
+let heroSeen=true,filmPlaying=false;
+const sync=()=>{if(reduce||!vid.isConnected)return;if(filmPlaying||(!heroSeen&&!sfx.on))vid.pause();else vid.play().catch(()=>{})};
+new IntersectionObserver(es=>{heroSeen=es[0].isIntersecting;sync()}).observe(hero);
+// the soundtrack keeps running while scrolling; it only pauses while one of the full films is playing
+document.querySelectorAll('.fr video').forEach(f=>{f.addEventListener('play',()=>{filmPlaying=true;sync()});['pause','ended'].forEach(ev=>f.addEventListener(ev,()=>{filmPlaying=false;sync()}))});
 snd.onclick=()=>setSound(!sfx.on);
 // pareo colour slideshow
 let tick=0;
