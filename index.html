@@ -38,6 +38,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;
 .intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#060505;cursor:pointer;transition:opacity 1s ease .1s,visibility 0s linear 1.1s}
 .intro.done{opacity:0;visibility:hidden}
 .intro img{width:min(46vw,300px);opacity:0;filter:blur(14px);transform:scale(1.06);animation:summon 1.9s cubic-bezier(.2,.7,.2,1) .2s forwards}
+.intro .tapfor{position:absolute;bottom:calc(66px + var(--sb));font:300 13px Jost,sans-serif;color:#6f6560;opacity:0;animation:fadein 1.2s ease 1.4s forwards}
 .intro p{position:absolute;bottom:calc(36px + var(--sb));margin:0;font:italic 400 18px "Cormorant Garamond",serif;color:var(--mute);opacity:0;animation:fadein 1.2s ease 1s forwards}
 @keyframes summon{60%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
 @keyframes fadein{to{opacity:1}}
@@ -256,7 +257,7 @@ body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black
 </style>
 </head>
 <body class="lock">
-<div class="intro" id="intro" aria-hidden="true"><img src="images/logo.png" alt=""><p>Harum Sundal Malam</p></div>
+<div class="intro" id="intro" aria-hidden="true"><img src="images/logo.png" alt=""><p>Harum Sundal Malam</p><span class="tapfor">Tap for sound</span></div>
 
 <header class="top pad" id="hdr">
   <nav class="nav"><a href="#films">Films</a><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size guide</a></nav>
@@ -350,6 +351,7 @@ body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black
 
 <script>
 {
+const sfx={on:false,ac:null,bell(){}};
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdwS4YhGAOrvQn2KEmW1spx2T0I_Yr-LeFVfNNy8V_Bpx66lQ/viewform";
 const COL={Red:'#8e1222',Purple:'#4b2058',Black:'#0a0808'};
 const rm=n=>'RM '+n.toLocaleString('en-MY');
@@ -379,7 +381,7 @@ function render(){
   grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(items.find(i=>i.id===b.dataset.id)));
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
-function show(it){
+function show(it){sfx.bell(220,.08);
   sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size guide</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
@@ -394,14 +396,22 @@ document.querySelectorAll('a.form').forEach(a=>a.href=FORM);
 const intro=document.getElementById('intro');
 const end=()=>{intro.classList.add('done');document.body.classList.remove('lock')};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce)end();else{setTimeout(end,2300);intro.onclick=end}
+if(reduce)end();else{setTimeout(end,2600);intro.onclick=()=>{end();if(!sfx.on)setSound(true)}}
 // runway film autoplays muted on every visit once video/hsm.mp4 is added
 const hero=document.getElementById('hero'),vid=document.getElementById('vid'),snd=document.getElementById('sound');
 vid.addEventListener('playing',()=>hero.classList.add('vid'));
 vid.querySelector('source').addEventListener('error',()=>vid.remove());
-if(!reduce){vid.autoplay=true;vid.play().catch(()=>{})}
+// sound: try to autoplay with sound; browsers often refuse, so fall back to muted and start sound on the first tap or key
+const setSound=on=>{sfx.on=on;vid.muted=!on;snd.textContent=on?'Sound off':'Sound on';snd.setAttribute('aria-pressed',String(on));if(on){if(vid.isConnected)vid.play().catch(()=>{});if(!sfx.ac){const A=window.AudioContext||window.webkitAudioContext;if(A)sfx.ac=new A()}if(sfx.ac&&sfx.ac.state==='suspended')sfx.ac.resume()}};
+sfx.bell=(f=293.66,vol=.1)=>{const ac=sfx.ac;if(!sfx.on||!ac)return;const t=ac.currentTime,m=ac.createGain();m.gain.value=1;m.connect(ac.destination);[[1,1,1.8],[2.76,.5,2.4],[5.4,.25,3.2]].forEach(([r,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(m);o.start(t);o.stop(t+d+.1)})};
+if(!reduce){
+  vid.autoplay=true;vid.muted=false;
+  const p=vid.play();
+  const muted=()=>{vid.muted=true;vid.play().catch(()=>{});const arm=e=>{if(e.target.closest&&e.target.closest('#sound'))return;if(!sfx.on)setSound(true);['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,arm))};['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,arm,{passive:true}))};
+  if(p&&p.then)p.then(()=>setSound(true)).catch(muted);else muted();
+}
 new IntersectionObserver(es=>{if(!reduce&&vid.isConnected)es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(hero);
-snd.onclick=()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!vid.muted));if(!vid.muted)vid.play().catch(()=>{})};
+snd.onclick=()=>setSound(!sfx.on);
 // pareo colour slideshow
 let tick=0;
 if(!reduce)setInterval(()=>{tick++;document.querySelectorAll('.multi').forEach(m=>{const im=m.querySelectorAll('img'),i=tick%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));const d=m.closest('.item,.sheet')?.querySelector('.cyc');if(d){d.querySelectorAll('.dot').forEach((x,k)=>x.classList.toggle('on',k===i));d.querySelector('.cn').textContent=im[i].alt.split(', ').pop()}})},2800);
@@ -430,7 +440,8 @@ if(!reduce&&cv.getContext){
 // colour mood: page tint follows the set in view; swatches and swipe change set
 const mood=document.getElementById('mood'),chs=[...document.querySelectorAll('.set')];
 mood.innerHTML=sets.map(x=>`<button data-ch="ch-${x.id}" aria-pressed="false">${dot(x.col)}${x.name}<span class="cl">&nbsp;· ${x.col}</span></button>`).join('');
-const setMood=m=>{document.body.dataset.mood=m;mood.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ch&&document.getElementById(b.dataset.ch).dataset.mood===m)))};
+const NOTE={red:293.66,purple:337.4,black:389.0};
+const setMood=m=>{if(document.body.dataset.mood&&document.body.dataset.mood!==m)sfx.bell(NOTE[m],.09);document.body.dataset.mood=m;mood.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ch&&document.getElementById(b.dataset.ch).dataset.mood===m)))};
 const goCh=i=>{const c=chs[Math.max(0,Math.min(chs.length-1,i))];c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
 mood.querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.ch).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
 const moodIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setMood(e.target.dataset.mood)}),{rootMargin:'-45% 0px -45% 0px'});chs.forEach(c=>moodIO.observe(c));
