@@ -152,13 +152,15 @@ td{color:var(--soft)}
 .order h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:26px}
 .order ol{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
 .order li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line);color:var(--soft)}
-.order li.pay{background:linear-gradient(90deg,rgba(125,20,36,.28),rgba(125,20,36,.06));border-left:2px solid #b0303f;padding:22px 16px 22px 0;margin-block:6px;border-bottom-color:transparent}
-.order li.pay>div{padding-right:6px}
-.paytitle{font:400 20px "Cormorant Garamond",serif;color:var(--ink);margin-right:12px}
-.deposit{display:inline-block;background:#b0303f;color:#fff4ef;font:400 13px Jost,sans-serif;letter-spacing:.04em;padding:4px 10px;vertical-align:middle}
-.order li.pay p{margin:10px 0 0;color:var(--ink)}.order li.pay p.small{color:var(--soft);margin-top:12px}
-.deplist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;max-width:380px;border-top:1px solid rgba(236,228,216,.2)}
-.order .deplist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border:0;border-bottom:1px solid rgba(236,228,216,.14);font-size:15px;color:var(--soft);counter-increment:none;grid-template-columns:none}
+.order li.pay{margin:8px 0 8px -16px;padding:22px 16px 24px 14px;background:linear-gradient(90deg,rgba(125,20,36,.26),rgba(125,20,36,.05));border-left:2px solid #b0303f;border-bottom:0}
+.order li.pay::before{padding-top:3px}
+.order li.pay>div{display:flex;flex-direction:column;gap:12px}
+.payhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.paytitle{font:400 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+.deposit{background:#b0303f;color:#fff4ef;font:400 13px/1 Jost,sans-serif;letter-spacing:.04em;padding:6px 10px}
+.order li.pay p{margin:0;color:var(--ink)}.order li.pay p.small{color:var(--soft);font-size:14px}
+.deplist{list-style:none;margin:2px 0 0;padding:0;max-width:380px;border-top:1px solid rgba(236,228,216,.2)}
+.order .deplist li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border:0;border-bottom:1px solid rgba(236,228,216,.14);font-size:15px;color:var(--soft);counter-increment:none}
 .order .deplist li::before{content:none}.deplist b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .depline{margin:-8px 0 20px;font-size:14px;color:var(--soft)}.depline b{font-weight:400;color:var(--ink)}
 .order li::before{content:counter(s);font:italic 400 24px/1 "Cormorant Garamond",serif;color:#b0303f;padding-top:2px}
@@ -439,7 +441,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   <ol class="rv">
     <li>Fill in the preorder form with your pieces and size.</li>
     <li>Fill in your information.</li>
-    <li class="pay"><div><b class="paytitle">Make payment.</b><span class="deposit">50% deposit required</span><p>Pay a 50% deposit to confirm your preorder. Your order is not confirmed until the deposit is paid.</p><ul class="deplist" id="depList" aria-label="50% deposit by set"></ul><p class="small">For a single piece, the deposit is half of its price.</p></div></li>
+    <li class="pay"><div><div class="payhead"><b class="paytitle">Make payment.</b><span class="deposit">50% deposit</span></div><p>Pay half of your total to confirm the preorder. It is not confirmed until the deposit is paid.</p><ul class="deplist" id="depList" aria-label="Deposit by set"></ul><p class="small">Single pieces: half of the piece price.</p></div></li>
     <li>An email will be sent within 1 week to confirm your order.</li>
     <li>All orders are preorders, completed 3 months after confirmation.</li>
   </ol>
@@ -477,7 +479,7 @@ const sets=[
  {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'embun',name:'Embun',col:'Purple',p:1252,poem:['Sejuk kering ditemani gelap gelita,','Menanti saatnya,'],d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku terpuruk tak berteman,','Hadirku bersama syahdu haruman,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]}];
-document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p class="depline">Deposit (50%) to confirm the full set: <b>${dep(s.p)}</b></p><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
+document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p class="depline">50% deposit to confirm the set: <b>${dep(s.p)}</b></p><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const items=[
  ...sets.map(s=>({id:'set-'+s.id,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
  {id:'kebaya-black',type:'Kebaya',name:'Kebaya top',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
@@ -499,7 +501,7 @@ function render(){
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){sfx.bell(220,.08);
-  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><span class="small" style="margin-top:-8px">Deposit (50%): ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><span class="small" style="margin-top:-8px">50% deposit: ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
@@ -508,7 +510,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 render();
 const size=[['Shoulder',14,15,16,17,18],['Sleeve length',27,28,29,30,31],['Armhole',15,17,19,22,24],['Bust',29,33,35,42,44],['Waist',23,25,27,39,41],['Hip',34,36,38,46,50],['Top length',31,32,33,34,35]];
 document.getElementById('sizeBody').innerHTML=size.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
-document.getElementById('depList').innerHTML=sets.map(s=>`<li><span>${s.name} set (${s.col.toLowerCase()})</span><b>${dep(s.p)}</b></li>`).join('');
+document.getElementById('depList').innerHTML=sets.map(s=>`<li><span>${s.name} set</span><b>${dep(s.p)}</b></li>`).join('');
 document.querySelectorAll('a.form').forEach(a=>a.href=FORM);
 // intro plays on every visit
 const intro=document.getElementById('intro');
