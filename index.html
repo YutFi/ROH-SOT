@@ -409,7 +409,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 </div></section>
 
 <section class="size pad" id="size"><div class="wrap">
-  <div class="rv"><h2 class="disp inc">Size finder</h2><p class="small" style="margin:0">Enter your measurements and we suggest a size from the chart. The chart is in inches.</p>
+  <div class="rv"><h2 class="disp inc">Size finder</h2><p class="small" style="margin:0">Enter your measurements and we suggest a size from the chart. The chart and your results follow the unit you choose: <span id="unitWord">inches</span>.</p>
     <form class="finder" id="finder" onsubmit="return false" novalidate>
       <div class="unit" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="true">Inches</button><button type="button" data-u="cm" aria-pressed="false">Centimetres</button></div>
       <div class="fields">
@@ -420,7 +420,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
       <div class="res" id="res" aria-live="polite"><p class="hint">Add your bust, waist and hip to see your size.</p></div>
     </form></div>
   <div class="scroll rv"><table id="chart">
-    <thead><tr><th>Inches</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr></thead>
+    <thead><tr><th id="chartUnit">Inches</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr></thead>
     <tbody id="sizeBody"></tbody>
   </table></div>
 </div></section>
@@ -627,30 +627,46 @@ document.getElementById('setList').addEventListener('pointerup',e=>{if(!sd)retur
   const rowOf=n=>size.find(r=>r[0]===n).slice(1);
   const ids={Bust:'f-bust',Waist:'f-waist',Hip:'f-hip'},res=document.getElementById('res'),tbl=document.getElementById('chart');
   let unit='in';
+  const U=()=>unit==='cm'?'cm':'in',cv=x=>unit==='cm'?Math.round(x*2.54):x;   // chart in whole centimetres, or the original inches
   const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN};
-  const pick=(a,v)=>{for(let i=0;i<a.length;i++)if(v<=a[i])return i;return -1};
+  const pick=(a,v)=>{for(let i=0;i<a.length;i++)if(v<=cv(a[i]))return i;return -1};
   const mark=i=>tbl.querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((c,k)=>c.classList.toggle('hl',i>=0&&k===i+1)));
+  const body=document.getElementById('sizeBody');
+  const drawChart=()=>{body.innerHTML=size.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${cv(v)}</td>`).join('')}</tr>`).join('');document.getElementById('chartUnit').textContent=unit==='cm'?'Centimetres':'Inches';document.getElementById('unitWord').textContent=unit==='cm'?'centimetres':'inches'};
+  const lim=()=>unit==='cm'?[46,178]:[18,70];
   function calc(){
     const e=[];let bad='';
-    for(const k of Object.keys(ids)){const raw=document.getElementById(ids[k]).value.trim();if(!raw)continue;let v=num(raw);if(isNaN(v)||v<=0){bad=`Please enter ${k.toLowerCase()} as a number.`;continue}if(unit==='cm')v=Math.round(v/2.54*10)/10;if(v<18||v>70){bad=`${k} looks out of range. Check the unit and try again.`;continue}e.push([k,v])}
+    for(const k of Object.keys(ids)){
+      const raw=document.getElementById(ids[k]).value.trim();if(!raw)continue;const v=num(raw);
+      if(isNaN(v)||v<=0){bad=`Please enter your ${k.toLowerCase()} as a number.`;continue}
+      const [lo,hi]=lim(),ch0=ch[k];
+      if(v<lo||v>hi){
+        const other=unit==='cm'?[18,70]:[46,178],maybe=v>=other[0]&&v<=other[1];
+        const hint=maybe?` It looks like ${unit==='cm'?'inches':'centimetres'}. Switch the unit above if that is what you measured.`:'';
+        bad=v<lo?`${k} ${v} ${U()} is too small for the chart. The smallest ${k.toLowerCase()} is ${cv(ch0[0])} ${U()} (${unit==='cm'?ch0[0]+' in':Math.round(ch0[0]*2.54)+' cm'}).${hint}`
+                :`${k} ${v} ${U()} is too large to check here. The largest ${k.toLowerCase()} is ${cv(ch0[4])} ${U()} (${unit==='cm'?ch0[4]+' in':Math.round(ch0[4]*2.54)+' cm'}).${hint}`;
+        continue}
+      e.push([k,v])}
     if(bad){res.innerHTML=`<p class="warn">${bad}</p>`;mark(-1);return}
     if(!e.length){res.innerHTML='<p class="hint">Add your bust, waist and hip to see your size.</p>';mark(-1);return}
     const rows=e.map(([k,v])=>({k,v,i:pick(ch[k],v)}));
-    if(rows.some(r=>r.i<0)){const r=rows.find(x=>x.i<0);res.innerHTML=`<p class="warn">Your ${r.k.toLowerCase()} (${r.v} in) is above our largest size (XL ${ch[r.k][4]} in). Please message ROH;SOTT on Instagram before ordering.</p>`;mark(-1);return}
+    if(rows.some(r=>r.i<0)){const r=rows.find(x=>x.i<0);res.innerHTML=`<p class="warn">Your ${r.k.toLowerCase()} (${r.v} ${U()}) is above our largest size (XL ${cv(ch[r.k][4])} ${U()}). Please message ROH;SOTT on Instagram before ordering.</p>`;mark(-1);return}
     const idx=Math.max(...rows.map(r=>r.i));
-    const tight=rows.some(r=>r.i===idx&&idx<4&&ch[r.k][idx]-r.v<1);
+    const tight=rows.some(r=>r.i===idx&&idx<4&&cv(ch[r.k][idx])-r.v<(unit==='cm'?2.5:1));
     const spread=idx-Math.min(...rows.map(r=>r.i));
     const miss=['Bust','Waist','Hip'].filter(k=>!rows.some(r=>r.k===k));
     let h=`<div class="big"><span class="sz">${SZ[idx]}</span><span class="lbl">suggested size</span></div><ul>`;
-    h+=rows.map(r=>`<li><span>${r.k} ${r.v} in</span><b>${SZ[r.i]} (chart ${ch[r.k][r.i]} in)</b></li>`).join('')+'</ul>';
+    h+=rows.map(r=>`<li><span>${r.k} ${r.v} ${U()}</span><b>${SZ[r.i]} (chart ${cv(ch[r.k][r.i])} ${U()})</b></li>`).join('')+'</ul>';
     if(miss.length)h+=`<p class="warn">Add your ${miss.join(' and ').toLowerCase()} for a better match.</p>`;
     if(tight)h+=`<p class="warn">Close to the edge of ${SZ[idx]}. If you like more room, consider ${SZ[idx+1]}.</p>`;
     if(spread>=2)h+=`<p class="warn">Your measurements fall across several sizes. Choose the larger size or message ROH;SOTT before ordering.</p>`;
-    h+=`<p class="note">Also check the rest of the ${SZ[idx]} column: shoulder ${rowOf('Shoulder')[idx]} in, sleeve length ${rowOf('Sleeve length')[idx]} in, armhole ${rowOf('Armhole')[idx]} in, top length ${rowOf('Top length')[idx]} in. This is a guide, so check the chart if you are between sizes.</p>`;
+    h+=`<p class="note">Also check the rest of the ${SZ[idx]} column: shoulder ${cv(rowOf('Shoulder')[idx])} ${U()}, sleeve length ${cv(rowOf('Sleeve length')[idx])} ${U()}, armhole ${cv(rowOf('Armhole')[idx])} ${U()}, top length ${cv(rowOf('Top length')[idx])} ${U()}. This is a guide, so check the chart if you are between sizes.</p>`;
     res.innerHTML=h;mark(idx);
   }
-  Object.values(ids).forEach(i=>document.getElementById(i).addEventListener('input',calc));
-  document.querySelectorAll('.unit button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;document.querySelectorAll('.unit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()});
+  const typed={};const conv=(v,from,to)=>from===to?v:to==='cm'?Math.round(v*2.54):Math.round(v/2.54*10)/10;
+  drawChart();
+  Object.values(ids).forEach(i=>document.getElementById(i).addEventListener('input',()=>{const n=num(document.getElementById(i).value);typed[i]=isNaN(n)?null:{u:unit,v:n};calc()}));
+  document.querySelectorAll('.unit button').forEach(b=>b.onclick=()=>{const to=b.dataset.u;if(to!==unit){Object.values(ids).forEach(id=>{const f=document.getElementById(id),v=num(f.value),o=typed[id];if(f.value.trim()&&!isNaN(v)&&v>0){f.value=(o&&o.u===to&&conv(o.v,to,unit)===v)?String(o.v):conv(v,unit,to)}});unit=to}document.querySelectorAll('.unit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawChart();calc()});
 }
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
