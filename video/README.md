@@ -1,5 +1,9 @@
-# Runway film
+# Films
 
-Save the Harum Sundal Malam reel here as `hsm.mp4` (H.264 MP4, ideally under 8 MB).
-It then plays muted and looping in the opening screen every time the site opens, with a "Sound on" button.
-Until the file exists, the opening screen shows the three runway photos instead.
+| File | Use |
+|---|---|
+| hsm.mp4 | First 30 seconds of film one. Plays muted and looping when the site opens, with a Sound on button |
+| hsm-act-2.mp4, hsm-act-3.mp4 | Full films in the Films section (tap to play) |
+| poster*.jpg | Still frames shown before a video loads |
+
+Re-encoded from the originals (H.264, 720p, faststart) so they stream on phones.

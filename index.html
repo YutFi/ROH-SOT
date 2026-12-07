@@ -188,7 +188,67 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
   .hero .cap .wrap>div:last-child{display:none}
   th,td{padding:10px 7px;font-size:14px}
 }
+
+/* brand motion: petals, mist, candle glow, incantation text, woven border */
+#petals{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.mistband{position:absolute;left:-20%;right:-20%;bottom:-6%;height:46%;z-index:1;pointer-events:none;opacity:.55;background:radial-gradient(40% 60% at 25% 70%,rgba(200,190,200,.16),transparent 70%),radial-gradient(35% 50% at 70% 80%,rgba(180,160,180,.14),transparent 70%),radial-gradient(30% 40% at 50% 60%,rgba(220,210,220,.1),transparent 70%);filter:blur(10px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(260px 260px at var(--gx,50%) var(--gy,40%),rgba(255,190,140,.10),transparent 70%);animation:flicker 3.2s infinite}
+@keyframes flicker{0%,100%{opacity:.9}12%{opacity:.7}20%{opacity:1}43%{opacity:.8}61%{opacity:1}78%{opacity:.75}}
+.inc .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.25em);transition:opacity 1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*90ms)}
+.inc.in .w{opacity:1;filter:none;transform:none}
+.hero h1.inc .w{transition-delay:calc(2.3s + var(--i)*140ms)}
+.rebung{background-size:24px 18px;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s cubic-bezier(.6,0,.2,1)}
+.rebung.in{clip-path:inset(0 0 0 0)}
+.parts div{transform-origin:left;}
+.set .rv.in .parts div{animation:rule .9s cubic-bezier(.2,.7,.2,1) both}
+.set .rv.in .parts div:nth-child(2){animation-delay:.12s}.set .rv.in .parts div:nth-child(3){animation-delay:.24s}.set .rv.in .parts div:nth-child(4){animation-delay:.36s}
+@keyframes rule{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.kb .mist::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,240,230,.10) 50%,transparent 65%);transform:translateX(-100%);pointer-events:none}
+.kb .mist.in::after{animation:sweep 3.5s ease 1.2s}
+@keyframes sweep{to{transform:translateX(100%)}}
+.set .mist img{animation:breathe 14s ease-in-out infinite alternate;animation-play-state:paused}
+.set .mist.in img{animation-play-state:running}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+.intro::before{content:"";position:absolute;width:min(70vw,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(125,20,36,.35),transparent 65%);opacity:0;animation:fadein 1.6s ease .4s forwards,flicker 3s 2s infinite}
+
+.films{padding-bottom:clamp(40px,6vw,80px)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.film{margin:0}
+.fr{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film figcaption{display:flex;flex-direction:column;gap:2px;padding-top:12px}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}
+ .hero.vid video{object-fit:contain;top:20%;height:34%;bottom:auto}
+ .hero video{background:#000}}
+
+/* chapters, colour mood, haunted trail */
+.sets{position:relative}
+.sets>.wrap{position:relative;z-index:1}
+.moodbg{position:sticky;top:0;height:100svh;margin-bottom:-100svh;pointer-events:none;z-index:0}
+.moodbg i{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.m-red{background:radial-gradient(80% 60% at 70% 40%,rgba(125,20,36,.30),transparent 70%)}
+.m-purple{background:radial-gradient(80% 60% at 30% 45%,rgba(84,38,104,.34),transparent 70%)}
+.m-black{background:radial-gradient(80% 60% at 60% 50%,rgba(150,150,160,.10),transparent 70%)}
+body[data-mood=red] .m-red,body[data-mood=purple] .m-purple,body[data-mood=black] .m-black{opacity:1}
+.mood{position:sticky;top:64px;z-index:6;display:flex;gap:6px 22px;flex-wrap:wrap;padding:6px 0 8px;margin-bottom:clamp(12px,2vw,28px);background:linear-gradient(var(--bg) 60%,transparent)}
+.mood button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:300 15px Jost,sans-serif;cursor:pointer;transition:color .4s,border-color .4s}
+.mood button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.mood .dot{width:12px;height:12px}
+.set{min-height:min(100svh,1000px);margin-bottom:clamp(24px,5vw,60px);scroll-margin-top:120px}
+.set .mist{touch-action:pan-y;cursor:grab}
+.poem{margin:6px 0 22px;border-left:1px solid var(--ox);padding-left:18px}
+.poem p{margin:0;font:italic 400 clamp(21px,2.1vw,27px)/1.4 "Cormorant Garamond",serif;color:var(--ink);opacity:0;filter:blur(5px);transform:translateY(10px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.7s + var(--k)*1.3s)}
+.rv.in .poem p{opacity:1;filter:none;transform:none}
+.poem small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.lantern{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(circle 260px at var(--lx,50%) var(--ly,50%),transparent 0,rgba(4,2,2,.08) 45%,rgba(4,2,2,.34) 100%)}
+.lantern.on{opacity:1}
+#trail{position:fixed;inset:0;z-index:31;width:100%;height:100%;pointer-events:none}
+@media(max-width:900px){.mood{top:64px}.set{min-height:auto}}
+@media(max-width:560px){.mood .cl{display:none}.mood{gap:0 20px;flex-wrap:nowrap}}
 @media(prefers-reduced-motion:reduce){
+  .poem p{opacity:1;filter:none;transform:none}
+  .inc .w{opacity:1;filter:none;transform:none}.rebung{clip-path:none}#petals,.glow{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.mist img{filter:none;transform:none}.intro{display:none}
@@ -200,7 +260,7 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 <div class="intro" id="intro" aria-hidden="true"><img src="images/logo.png" alt=""><p>Harum Sundal Malam</p></div>
 
 <header class="top pad" id="hdr">
-  <nav class="nav"><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size guide</a></nav>
+  <nav class="nav"><a href="#films">Films</a><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size guide</a></nav>
   <a class="logo" href="#top" aria-label="ROH;SOTT home"><img src="images/logo.png" alt="ROH;SOTT"></a>
   <a class="right link form" href="#" target="_blank" rel="noopener">Preorder</a>
 </header>
@@ -210,16 +270,17 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
   <div class="slides" aria-hidden="true">
     <img src="images/set-juwita.jpg" alt=""><img src="images/set-embun.jpg" alt=""><img src="images/set-gelita.jpg" alt="">
   </div>
-  <video id="vid" muted loop playsinline preload="auto" aria-label="Harum Sundal Malam runway film"><source src="video/hsm.mp4" type="video/mp4"></video>
+  <video id="vid" muted loop playsinline preload="auto" poster="video/poster.jpg" aria-label="Harum Sundal Malam film"><source src="video/hsm.mp4" type="video/mp4"></video>
+  <div class="mistband" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><canvas id="petals" aria-hidden="true"></canvas>
   <button class="sound" id="sound" aria-pressed="false">Sound on</button>
   <div class="cap pad"><div class="wrap">
-    <div><p class="small" style="margin:0 0 10px;color:#ddd3c8">Gotik Nusantara · Kuala Lumpur</p><h1 class="disp">Harum<br><span class="it">Sundal Malam</span></h1><p>The first gothic collection from ROH;SOTT. Preorder now open.</p></div>
+    <div><p class="small" style="margin:0 0 10px;color:#ddd3c8">Gotik Nusantara · Kuala Lumpur</p><h1 class="disp inc">Harum<br><span class="it">Sundal Malam</span></h1><p>The first gothic collection from ROH;SOTT. Preorder now open.</p></div>
     <div><a class="btn" href="#sets">View the sets</a></div>
   </div></div>
 </section>
 
 <section class="story pad" id="story"><div class="wrap">
-  <h2 class="disp rv">The scent<br><span class="it">before she appears</span></h2>
+  <h2 class="disp inc">The scent<br><span class="it">before she appears</span></h2>
   <div class="rv">
     <p class="lead">Sundal malam, the tuberose, opens only after dark. In Malay folklore its perfume is the first sign that the Pontianak is near.</p>
     <p>Harum Sundal Malam dresses that moment. The kebaya, the most familiar silhouette of the Nusantara wardrobe, is laced into a corset, opened with bell sleeves and finished in lace. The pareo falls in batik florals like a shroud.</p>
@@ -227,13 +288,23 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
   </div>
 </div></section>
 
-<section class="sets pad" id="sets"><div class="wrap">
+
+<section class="films pad" id="films"><div class="wrap">
+  <div class="shead rv"><h2 class="disp inc">The films</h2><span class="small">Tap to play. Sound is on.</span></div>
+  <div class="fgrid">
+    <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster-act-2.jpg" aria-label="Harum Sundal Malam film with poem by doranisafluff"><source src="video/hsm-act-2.mp4" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">Film one</span><span class="small">Written and directed by ROH;SOTT. Poem by doranisafluff.</span></figcaption></figure>
+    <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster-act-3.jpg" aria-label="Harum Sundal Malam film, one week left"><source src="video/hsm-act-3.mp4" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">Film two</span><span class="small">One week left.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sets pad" id="sets"><div class="moodbg" aria-hidden="true"><i class="m-red"></i><i class="m-purple"></i><i class="m-black"></i></div><div class="wrap">
   <div class="shead rv"><h2 class="disp">The three sets</h2><span class="small">Kebaya top, corset and pareo skirt</span></div>
+  <div class="mood" id="mood" role="group" aria-label="Choose a set by colour"></div>
   <div id="setList"></div>
 </div></section>
 
 <section class="kb pad"><div class="wrap">
-  <div class="rv"><h2 class="disp">One kebaya,<br><span class="it">three colours</span></h2><p>Purple, red and black. Lace bodice, laced corset front and bell sleeves that fall past the hand.</p><p class="small">Design drawing by ROH;SOTT.</p></div>
+  <div class="rv"><h2 class="disp inc">One kebaya,<br><span class="it">three colours</span></h2><p>Purple, red and black. Lace bodice, laced corset front and bell sleeves that fall past the hand.</p><p class="small">Design drawing by ROH;SOTT.</p></div>
   <div class="mist"><img src="images/sketch.jpg" alt="Drawing of the Harum Sundal Malam kebaya in purple, red and black" loading="lazy"></div>
 </div></section>
 
@@ -256,7 +327,7 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 </div></section>
 
 <section class="order pad" id="order"><div class="wrap">
-  <div class="rv"><h2 class="disp">Preorder<br><span class="it">is open</span></h2><a class="btn form" href="#" target="_blank" rel="noopener">Open the preorder form</a></div>
+  <div class="rv"><h2 class="disp inc">Preorder<br><span class="it">is open</span></h2><a class="btn form" href="#" target="_blank" rel="noopener">Open the preorder form</a></div>
   <ol class="rv">
     <li>Fill in the preorder form with your pieces and size.</li>
     <li>Fill in your information.</li>
@@ -285,10 +356,10 @@ const COL={Red:'#8e1222',Purple:'#4b2058',Black:'#0a0808'};
 const rm=n=>'RM '+n.toLocaleString('en-MY');
 const dot=c=>`<span class="dot" style="background:${COL[c]}"></span>`;
 const sets=[
- {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]},
- {id:'embun',name:'Embun',col:'Purple',p:1252,d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
- {id:'gelita',name:'Gelita',col:'Black',p:1252,d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]}];
-document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
+ {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku terpuruk tak berteman,','Hadirku bersama syahdu haruman,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]},
+ {id:'embun',name:'Embun',col:'Purple',p:1252,poem:['Sejuk kering ditemani gelap gelita,','Menanti saatnya,'],d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
+ {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]}];
+document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const items=[
  ...sets.map(s=>({id:'set-'+s.id,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
  {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
@@ -330,13 +401,63 @@ const hero=document.getElementById('hero'),vid=document.getElementById('vid'),sn
 vid.addEventListener('playing',()=>hero.classList.add('vid'));
 vid.querySelector('source').addEventListener('error',()=>vid.remove());
 if(!reduce){vid.autoplay=true;vid.play().catch(()=>{})}
+new IntersectionObserver(es=>{if(!reduce&&vid.isConnected)es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(hero);
 snd.onclick=()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!vid.muted));if(!vid.muted)vid.play().catch(()=>{})};
 // pareo colour slideshow
 let tick=0;
 if(!reduce)setInterval(()=>{tick++;document.querySelectorAll('.multi').forEach(m=>{const im=m.querySelectorAll('img'),i=tick%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));const d=m.closest('.item,.sheet')?.querySelector('.cyc');if(d){d.querySelectorAll('.dot').forEach((x,k)=>x.classList.toggle('on',k===i));d.querySelector('.cn').textContent=im[i].alt.split(', ').pop()}})},2800);
+
+// incantation: split headings into words that surface one by one
+document.querySelectorAll('.inc').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.style.setProperty('--i',i++);w.textContent=t;f.append(w)});c.replaceWith(f)}else if(c.nodeName!=='BR')walk(c)})};walk(h)});
+document.querySelector('.hero h1').classList.add('in');
+// candle glow follows the pointer on desktop
+const glow=document.getElementById('glow');
+if(matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();glow.style.setProperty('--gx',(e.clientX-r.left)+'px');glow.style.setProperty('--gy',(e.clientY-r.top)+'px')});
+// falling sundal malam petals
+const cv=document.getElementById('petals');
+if(!reduce&&cv.getContext){
+  const cx=cv.getContext('2d');let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),run=true;
+  const N=innerWidth<700?14:28;
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-20,s:5+Math.random()*7,vy:.25+Math.random()*.45,vx:-.15+Math.random()*.3,a:Math.random()*6.28,va:-.01+Math.random()*.02,ph:Math.random()*6.28,o:.35+Math.random()*.45});
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  size();const ps=Array.from({length:N},()=>mk(true));
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(loop)}).observe(hero);
+  function petal(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=p.o;const g=cx.createLinearGradient(0,-p.s,0,p.s);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#d9c9bf');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.6,-p.s*.4,p.s*.45,p.s*.6,0,p.s);cx.bezierCurveTo(-p.s*.45,p.s*.6,-p.s*.6,-p.s*.4,0,-p.s);cx.fill();cx.restore()}
+  let t=0;function loop(){if(!run)return;t+=.01;cx.clearRect(0,0,W,H);for(const p of ps){p.y+=p.vy;p.x+=p.vx+Math.sin(t*2+p.ph)*.35;p.a+=p.va;if(p.y>H+20||p.x<-30||p.x>W+30)Object.assign(p,mk(false));petal(p)}requestAnimationFrame(loop)}
+  setTimeout(()=>requestAnimationFrame(loop),1800);
+}
+
+// colour mood: page tint follows the set in view; swatches and swipe change set
+const mood=document.getElementById('mood'),chs=[...document.querySelectorAll('.set')];
+mood.innerHTML=sets.map(x=>`<button data-ch="ch-${x.id}" aria-pressed="false">${dot(x.col)}${x.name}<span class="cl">&nbsp;· ${x.col}</span></button>`).join('');
+const setMood=m=>{document.body.dataset.mood=m;mood.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ch&&document.getElementById(b.dataset.ch).dataset.mood===m)))};
+const goCh=i=>{const c=chs[Math.max(0,Math.min(chs.length-1,i))];c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+mood.querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.ch).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
+const moodIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setMood(e.target.dataset.mood)}),{rootMargin:'-45% 0px -45% 0px'});chs.forEach(c=>moodIO.observe(c));
+let sx=0,sy=0,sd=false;
+const curCh=()=>Math.max(0,chs.findIndex(c=>c.dataset.mood===document.body.dataset.mood));
+document.getElementById('setList').addEventListener('pointerdown',e=>{if(e.target.closest('.mist')){sx=e.clientX;sy=e.clientY;sd=true}});
+document.getElementById('setList').addEventListener('pointerup',e=>{if(!sd)return;sd=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)goCh(curCh()+(dx<0?1:-1))});
+// haunted trail: petals and candle sparks follow the pointer or finger; lantern darkens desktop edges
+if(!reduce){
+  const cv=document.createElement('canvas');cv.id='trail';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+  const cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0,ps=[],raf=0,lx=-99,ly=-99;
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+  const spawn=(x,y)=>{if(ps.length>48)ps.shift();const sp=Math.random()<.3;ps.push({x,y,vx:(Math.random()-.5)*.6,vy:sp?-.5-Math.random()*.5:.3+Math.random()*.5,a:Math.random()*6.28,va:(Math.random()-.5)*.06,s:sp?2+Math.random()*2:4+Math.random()*5,l:1,sp})};
+  const draw=()=>{cx.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx+Math.sin(p.y*.04)*.25;p.y+=p.vy;p.a+=p.va;p.l-=.016;cx.save();cx.globalAlpha=Math.max(p.l,0)*.8;cx.translate(p.x,p.y);if(p.sp){const g=cx.createRadialGradient(0,0,0,0,0,p.s*3);g.addColorStop(0,'rgba(255,200,140,.9)');g.addColorStop(1,'rgba(255,150,80,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,p.s*3,0,6.28);cx.fill()}else{cx.rotate(p.a);cx.fillStyle='#efe3d8';cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.6,-p.s*.4,p.s*.45,p.s*.6,0,p.s);cx.bezierCurveTo(-p.s*.45,p.s*.6,-p.s*.6,-p.s*.4,0,-p.s);cx.fill()}cx.restore()}raf=ps.length?requestAnimationFrame(draw):0};
+  const move=(x,y)=>{if(Math.hypot(x-lx,y-ly)>16){lx=x;ly=y;spawn(x,y);if(!raf)raf=requestAnimationFrame(draw)}};
+  const lant=document.createElement('div');lant.className='lantern';lant.setAttribute('aria-hidden','true');document.body.append(lant);
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;lant.style.setProperty('--lx',e.clientX+'px');lant.style.setProperty('--ly',e.clientY+'px');lant.classList.add('on');move(e.clientX,e.clientY)},{passive:true});
+    document.documentElement.addEventListener('mouseleave',()=>lant.classList.remove('on'));
+  }
+  const tt=e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY)};
+  addEventListener('touchstart',tt,{passive:true});addEventListener('touchmove',tt,{passive:true});
+}
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv,.mist').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.mist,.inc:not(h1),.rebung').forEach(el=>io.observe(el));
 const hdr=document.getElementById('hdr'),bar=document.getElementById('bar');
 const onScroll=()=>{const y=scrollY,h=innerHeight;hdr.classList.toggle('solid',y>40);bar.classList.toggle('on',y>h*.8&&y<document.body.scrollHeight-h*1.6)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
