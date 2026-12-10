@@ -285,11 +285,13 @@ th.hl,td.hl{background:rgba(125,20,36,.28);color:var(--ink)}
 .follow .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:start}
 .follow h2{font-size:clamp(38px,5vw,68px)}
 .flinks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.flinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .35s ease,color .35s}
+.flinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .35s ease,color .35s,background .2s}
 .flinks a:hover,.flinks a:focus-visible{padding-left:14px}
+.flinks a:active{padding-left:14px;background:var(--ink);color:var(--bg)}
 .flinks .t{font:400 clamp(26px,4vw,38px)/1.1 "Cormorant Garamond",serif}
 .flinks .d{display:block;font:300 14px Jost,sans-serif;color:var(--mute);margin-top:2px}
 .flinks .ar{font:300 24px Jost,sans-serif;color:var(--mute);transition:transform .35s}
+.flinks a:active .d,.flinks a:active .ar{color:var(--bg)}
 .flinks a:hover .ar{transform:translateX(6px)}
 @media(max-width:900px){.follow .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){.fields{gap:8px}.fields input{padding:0 8px;font-size:17px}}
