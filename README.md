@@ -16,10 +16,10 @@ Published with GitHub Pages from the `main` branch.
 
 ## Preview before main
 
-Every branch is built by Cloudflare (Workers Builds) so you can look at a change before it goes live. The branch preview link stays the same after every push, you only need to refresh:
+Every branch is built by Cloudflare (`wrangler preview`, enabled by the `previews` block in `wrangler.jsonc`) so you can look at a change before it goes live.
 
-- Preview of `feature/site-updates`: https://feature-site-updates-roh-sot.SUBDOMAIN.workers.dev (replace `SUBDOMAIN` with your account's workers.dev name, shown in the Cloudflare comment on the pull request)
-- Each pull request also gets a comment from the Cloudflare bot with a link to the exact build.
+- Preview of `feature/site-updates`: https://53be983d-roh-sot.arifflutfi003.workers.dev (refresh after each push once the Cloudflare check on the pull request turns green)
+- If that link ever stops matching, the Cloudflare bot comment on the pull request always links the latest preview: https://github.com/YutFi/ROH-SOTT/pull/2
 - Live site (`main`): https://yutfi.github.io/ROH-SOTT/
 
 ## Workflow: branch, pull request, CI, merge
