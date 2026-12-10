@@ -14,6 +14,14 @@ Harum Sundal Malam collection catalog and preorder (Juwita, Embun, Gelita).
 
 Published with GitHub Pages from the `main` branch.
 
+## Preview before main
+
+Every branch is built by Cloudflare (Workers Builds) so you can look at a change before it goes live. The branch preview link stays the same after every push, you only need to refresh:
+
+- Preview of `feature/site-updates`: https://feature-site-updates-roh-sot.SUBDOMAIN.workers.dev (replace `SUBDOMAIN` with your account's workers.dev name, shown in the Cloudflare comment on the pull request)
+- Each pull request also gets a comment from the Cloudflare bot with a link to the exact build.
+- Live site (`main`): https://yutfi.github.io/ROH-SOTT/
+
 ## Workflow: branch, pull request, CI, merge
 
 `main` is the live site, so changes are tested on a branch first.
