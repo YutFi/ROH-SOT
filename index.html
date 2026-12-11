@@ -98,6 +98,44 @@ header.top.solid{background:rgba(11,9,9,.9);backdrop-filter:blur(10px);-webkit-b
 .story h2{font-size:clamp(38px,5vw,68px)}
 .story p{font-size:17px;margin:0 0 18px;max-width:58ch;color:var(--soft)}
 .story .lead{font:italic 400 clamp(23px,2.2vw,28px)/1.4 "Cormorant Garamond",serif;color:var(--ink)}
+/* about: ember and mist. Each red phrase is a coal that breathes in the dark: it glows, gutters like a candle, flares once, and a faint red ghost of the words lifts off and drifts away like incense smoke. 12s loop, phrases start 0.8s apart so the glow passes through the text like a draught. Colour and text-shadow only, so it stays smooth on phones */
+.about{position:relative;padding-block:clamp(72px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(120% 70% at 85% 100%,rgba(125,20,36,.2),rgba(125,20,36,0) 60%),#0e0b0b;overflow:hidden}
+.about .wrap{max-width:1180px}
+.about .tag{margin:0 0 18px;font:300 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.about h2{font-size:clamp(40px,6.6vw,96px);line-height:.95;margin-bottom:clamp(36px,5.5vw,80px)}
+.about .tx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(30px,4.4vw,62px)}
+.about .tx p{margin:0;font:400 clamp(19px,1.95vw,26px)/1.55 "Cormorant Garamond",Didot,serif;color:var(--soft);padding-bottom:.35em}
+.about .tx p:nth-child(1){grid-column:1/9}
+.about .tx p:nth-child(2){grid-column:5/13}
+.about .tx p:nth-child(3){grid-column:2/10}
+.bl{--d:1.2s;font-style:italic;color:#b8333e;text-shadow:0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,80,92,0)}
+.rv.in .bl{animation:ember 12s linear var(--d) infinite backwards}
+.about.off .bl{animation-play-state:paused}
+@keyframes ember{
+0%{color:#b8333e;text-shadow:0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-in-out}
+12%{color:#c93a46;text-shadow:0 0 .18em rgba(255,60,72,.28),0 0 .5em rgba(255,45,60,.12),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-in-out}
+24%{color:#b8333e;text-shadow:0 0 .1em rgba(255,60,72,.12),0 0 .3em rgba(255,45,60,.05),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-out}
+30%{color:#e0364a;text-shadow:0 0 .2em rgba(255,60,72,.5),0 0 .6em rgba(255,45,60,.25),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-in-out}
+33%{color:#c33543;text-shadow:0 0 .12em rgba(255,60,72,.3),0 0 .4em rgba(255,45,60,.14),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-out}
+37%{color:#ee3a50;text-shadow:0 0 .24em rgba(255,70,84,.62),0 0 .7em rgba(255,45,60,.32),0 0 0 rgba(255,80,92,0);animation-timing-function:ease-in-out}
+40%{color:#d63a49;text-shadow:0 0 .16em rgba(255,60,72,.4),0 0 .5em rgba(255,45,60,.2),0 0 .02em rgba(255,80,92,.35);animation-timing-function:ease-out}
+46%{color:#ff5468;text-shadow:0 0 .3em rgba(255,84,100,.85),0 0 .9em rgba(255,45,60,.48),.04em -.14em .05em rgba(255,90,104,.55);animation-timing-function:ease-in-out}
+66%{color:#d8404d;text-shadow:0 0 .2em rgba(255,60,72,.4),0 0 .7em rgba(255,45,60,.2),.14em -.6em .3em rgba(255,90,104,.3);animation-timing-function:ease-in-out}
+84%{color:#bb3540;text-shadow:0 0 .1em rgba(255,60,72,.14),0 0 .4em rgba(255,45,60,.06),.26em -1.05em .6em rgba(255,90,104,0);animation-timing-function:ease-in-out}
+100%{color:#b8333e;text-shadow:0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,80,92,0)}
+}
+/* calmer for people who ask for reduced motion: a slow breathing glow only, no flare, no rising ghost */
+@keyframes embercalm{
+0%,100%{color:#b8333e;text-shadow:0 0 0 rgba(255,60,72,0)}
+50%{color:#d23a47;text-shadow:0 0 .22em rgba(255,60,72,.35),0 0 .6em rgba(255,45,60,.15)}
+}
+@media(prefers-reduced-motion:reduce){.rv.in .bl{animation:embercalm 16s ease-in-out var(--d) infinite backwards}}
+@media(max-width:900px){
+.about .tx{grid-template-columns:minmax(0,1fr)}
+.about .tx p:nth-child(n){grid-column:1}
+.about .tx p:nth-child(2){padding-left:clamp(0px,6vw,40px)}
+.about .tx p:nth-child(3){padding-left:clamp(0px,3vw,20px)}
+}
 /* sets */
 .sets{padding-bottom:clamp(40px,6vw,80px)}
 .shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:22px}
@@ -165,7 +203,7 @@ td{color:var(--soft)}
 .paytitle{font:400 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
 .deposit{background:#b0303f;color:#fff4ef;font:400 13px/1 Jost,sans-serif;letter-spacing:.04em;padding:6px 10px}
 .order li.pay p{margin:0;color:var(--ink)}.order li.pay p.small{color:var(--soft);font-size:14px}
-.deplist{list-style:none;margin:2px 0 0;padding:0;max-width:380px;border-top:1px solid rgba(236,228,216,.2)}
+.deplist{list-style:none;margin:3px 0 0;padding:0;max-width:380px;border-top:1px solid rgba(236,228,216,.2)}
 .order .deplist li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border:0;border-bottom:1px solid rgba(236,228,216,.14);font-size:15px;color:var(--soft);counter-increment:none}
 .order .deplist li::before{content:none}.deplist b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .depline{margin:-8px 0 20px;font-size:14px;color:var(--soft)}.depline b{font-weight:400;color:var(--ink)}
@@ -275,7 +313,7 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 .res .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .res .sz{font:400 clamp(64px,12vw,92px)/1 "Cormorant Garamond",serif}
 .res .lbl{color:var(--soft)}
-.res ul{list-style:none;margin:12px 0;padding:0;font-size:15px;color:var(--soft)}
+.res ul{list-style:none;margin:13px 0;padding:0;font-size:15px;color:var(--soft)}
 .res li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 .res li b{font-weight:400;color:var(--ink)}
 .res .warn{color:#d9a3aa;font-size:14px;margin:8px 0}
@@ -397,6 +435,16 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   </div>
 </div></section>
 
+
+<section class="about pad" id="about"><div class="wrap">
+  <p class="tag rv">Gotik Nusantara</p>
+  <h2 class="disp inc">About <span class="it">Harum Sundal Malam</span></h2>
+  <div class="tx">
+    <p class="rv">Pontianak Harum Sundal Malam’s tragic origins center on spirits tied to pregnancy, stillbirth, or death in childbirth, as well as <em class="bl" style="--d:1.2s">women wronged or murdered by men.</em></p>
+    <p class="rv">In this collection, ROH;SOTT encapsulates the <em class="bl" style="--d:1.6s">violence in femininity</em> through the gothic fashion lense of Gotik Nusantara folklore. This collection speaks up about <em class="bl" style="--d:2.4s">taking power</em> from a <em class="bl" style="--d:3.2s">victim</em> of <em class="bl" style="--d:4s">patriarchal violence and maternal trauma</em> into an autonomous force that refuses silence and erasure.</p>
+    <p class="rv"><em class="bl" style="--d:1.4s">Juwita</em>, like many other <em class="bl" style="--d:2.2s">victims</em> of the <em class="bl" style="--d:3s">patriarchal violence</em>, seeks justice and <em class="bl" style="--d:3.8s">demands</em> for <em class="bl" style="--d:4.6s">accountability</em> in a world where legal and social <em class="bl" style="--d:5.4s">systems failed to protect her</em>.</p>
+  </div>
+</div></section>
 
 <section class="films pad" id="films"><div class="wrap">
   <div class="shead rv"><h2 class="disp inc">Montage</h2><span class="small">Tap to play. Sound is on.</span></div>
@@ -683,6 +731,7 @@ document.getElementById('setList').addEventListener('pointerup',e=>{if(!sd)retur
   document.querySelectorAll('.unit button').forEach(b=>b.onclick=()=>{const to=b.dataset.u;if(to!==unit){Object.values(ids).forEach(id=>{const f=document.getElementById(id),v=num(f.value),o=typed[id];if(f.value.trim()&&!isNaN(v)&&v>0){f.value=(o&&o.u===to&&conv(o.v,to,unit)===v)?String(o.v):conv(v,unit,to)}});unit=to}document.querySelectorAll('.unit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawChart();calc()});
 }
 // reveal on scroll
+new IntersectionObserver(es=>es[0].target.classList.toggle('off',!es[0].isIntersecting)).observe(document.getElementById('about'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv,.mist,.inc:not(h1),.rebung').forEach(el=>io.observe(el));
 const hdr=document.getElementById('hdr'),bar=document.getElementById('bar');
